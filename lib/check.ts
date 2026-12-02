@@ -1,4 +1,4 @@
-import type { Figure, FigureFinding, Hit, Superseded } from './types';
+import { TOPIC_LABEL, type Figure, type FigureFinding, type Hit, type Superseded, type Topic } from './types';
 import { getSource, sourceSentences, superseded } from './corpus';
 import { extractFigures, figureSet } from './figures';
 import { retrieve } from './retrieve';
@@ -49,14 +49,28 @@ export function onWatchList(figure: Figure, question: string): Superseded | unde
   )?.entry;
 }
 
-function trace(figure: Figure, question: string, candidates: string[]): FigureFinding {
-  const replyWords = new Set(words(figure.sentence));
-  const questionOnly = new Set(words(question).filter((w) => !replyWords.has(w)));
+/** Where a reply's figures may be looked for, and which subjects the reply is about. */
+interface Scope {
+  candidates: string[];
+  /** Null when the subject rule is off. */
+  subjects: Set<Topic> | null;
+}
 
-  let best: { sourceId: string; evidence: string; score: number } | null = null;
+function trace(figure: Figure, question: string, scope: Scope): FigureFinding {
+  // The words inside the figure itself prove nothing. "Six months" in a VAT reply and "12 months"
+  // on a page about R&D both say "months", and that does not make them about the same thing.
+  const own = new Set(words(figure.raw));
+  const replyWords = new Set(words(figure.sentence).filter((w) => !own.has(w)));
+  const questionOnly = new Set(words(question).filter((w) => !replyWords.has(w) && !own.has(w)));
+
+  type Found = { sourceId: string; evidence: string; score: number };
+  let best: Found | null = null;
+  let offSubject: Found | null = null;
   let elsewhere: string | null = null;
 
-  for (const sourceId of candidates) {
+  for (const sourceId of scope.candidates) {
+    const topic = getSource(sourceId)?.topic;
+    const onSubject = !scope.subjects || (topic !== undefined && scope.subjects.has(topic));
     const sents = sourceSentences(sourceId);
     for (let i = 0; i < sents.length; i += 1) {
       if (!sents[i].figures.has(figure.norm)) continue;
@@ -65,13 +79,25 @@ function trace(figure: Figure, question: string, candidates: string[]): FigureFi
       const context = new Set([...(sents[i - 1]?.words ?? []), ...sents[i].words, ...(sents[i + 1]?.words ?? [])]);
       const shared = overlap(replyWords, context);
       const score = shared + 0.5 * overlap(questionOnly, context);
-      if (shared >= 1 && score >= MIN_SCORE && (!best || score > best.score)) {
-        best = { sourceId, evidence: sents[i].text, score };
-      }
+      if (shared < 1 || score < MIN_SCORE) continue;
+      const found = { sourceId, evidence: sents[i].text, score };
+      if (onSubject) {
+        if (!best || score > best.score) best = found;
+      } else if (!offSubject || score > offSubject.score) offSubject = found;
     }
   }
 
   if (best) return { figure, status: 'traced', sourceId: best.sourceId, evidence: best.evidence };
+  if (offSubject) {
+    const topic = getSource(offSubject.sourceId)!.topic;
+    return {
+      figure,
+      status: 'not-found',
+      sourceId: offSubject.sourceId,
+      evidence: offSubject.evidence,
+      note: `The only match is in ${offSubject.sourceId}, which is about ${TOPIC_LABEL[topic].toLowerCase()}. That is not what this reply is about, so check it is the same rule.`,
+    };
+  }
   return {
     figure,
     status: 'not-found',
@@ -87,11 +113,26 @@ export interface FigureCheck {
   cited: Citation[];
 }
 
-export function checkFigures(question: string, reply: string): FigureCheck {
+/**
+ * A reply is taken to be about the subjects of its three best-matching passages, plus
+ * the subject of any paragraph it cites. A figure found only under some other subject
+ * is not treated as traced: a late-filing penalty for a P11D is not a late-filing
+ * penalty for accounts, even though both pages say "penalty", "late" and "month".
+ */
+const SUBJECT_PASSAGES = 3;
+export const SUBJECT_RULE_DEFAULT = false;
+
+export function checkFigures(question: string, reply: string, options: { subjectRule?: boolean } = {}): FigureCheck {
   const hits = retrieve(`${question} ${reply}`);
   const cited = citedIds(reply);
+  const known = cited.filter((c) => c.known).map((c) => c.id);
   // A paragraph the accountant names is always searched, whatever retrieval thought of it.
-  const candidates = [...new Set([...cited.filter((c) => c.known).map((c) => c.id), ...hits.map((h) => h.sourceId)])];
+  const candidates = [...new Set([...known, ...hits.map((h) => h.sourceId)])];
+  const subjectRule = options.subjectRule ?? SUBJECT_RULE_DEFAULT;
+  const subjects = subjectRule
+    ? new Set([...known, ...hits.slice(0, SUBJECT_PASSAGES).map((h) => h.sourceId)].map((id) => getSource(id)!.topic))
+    : null;
+  const scope: Scope = { candidates, subjects };
   const clientFigures = figureSet(question);
 
   const figures = extractFigures(reply).map((figure): FigureFinding => {
@@ -108,7 +149,7 @@ export function checkFigures(question: string, reply: string): FigureCheck {
     if (clientFigures.has(figure.norm)) {
       return { figure, status: 'from-question', note: "The client's own figure, repeated back." };
     }
-    return trace(figure, question, candidates);
+    return trace(figure, question, scope);
   });
 
   return { figures, hits, cited };

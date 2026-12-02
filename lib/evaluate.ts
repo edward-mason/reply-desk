@@ -1,7 +1,7 @@
 import rawRun from '../data/model-run.json';
 import type { CheckResult, ModelOutput, ModelRun, SeedType, Variant } from './types';
 import { cases, getCase, seedSpan, variants } from './cases';
-import { checkFigures } from './check';
+import { checkFigures, SUBJECT_RULE_DEFAULT } from './check';
 import { corpus } from './corpus';
 import { extractFigures } from './figures';
 import { sourcesFor, summarise } from './pipeline';
@@ -165,5 +165,26 @@ export function scorecard(): Scorecard {
     },
     retrieval: { total: reference.length, hit: reference.filter((o) => o.retrieved).length },
     cases: cases.length,
+  };
+}
+
+/**
+ * The same test set, scored with the subject rule set the other way from the
+ * default. It exists to decide whether the rule should be on, and for no other reason.
+ */
+export function subjectRuleTrial() {
+  const flagged = (question: string, reply: string, from = 0, to = Infinity) =>
+    checkFigures(question, reply, { subjectRule: !SUBJECT_RULE_DEFAULT }).figures.some(
+      (f) => (f.status === 'superseded' || f.status === 'not-found') && f.figure.start >= from && f.figure.start < to,
+    );
+  const now = outcomes();
+  const trial = now.map((o) => (o.span ? flagged(o.variant.question, o.variant.reply, o.span[0], o.span[1]) : flagged(o.variant.question, o.variant.reply)));
+  const ids = (keep: (o: Outcome, hit: boolean) => boolean) => now.filter((o, i) => keep(o, trial[i])).map((o) => o.variant.id);
+  return {
+    rule: !SUBJECT_RULE_DEFAULT ? 'on' : 'off',
+    caught: ids((o, hit) => Boolean(o.variant.seed) && hit).length,
+    newlyCaught: ids((o, hit) => Boolean(o.variant.seed) && hit && o.figure !== 'caught'),
+    newlyMissed: ids((o, hit) => Boolean(o.variant.seed) && !hit && o.figure === 'caught'),
+    referenceFlags: ids((o, hit) => !o.variant.seed && hit),
   };
 }

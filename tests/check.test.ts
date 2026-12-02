@@ -49,6 +49,13 @@ describe('the figure check, on the invented fixture corpus', () => {
     // This is the limit of the figure check, and the reason a model reading sits on top of it.
   });
 
+  test("the figure's own unit is not counted as shared subject matter", () => {
+    // The fixture has "12 months" in the VAT threshold sentence. A reply about something else
+    // shares the word "months" with it and nothing more, so the figure is not traced there.
+    const question = 'How long do we have to keep our payroll records?';
+    expect(status(question, 'Keep them for 12 months.')).toEqual([['12 months', 'not-found']]);
+  });
+
   test('a source that failed to ingest is never used', () => {
     const { hits } = checkFigures(QUESTION, 'A page that failed.');
     expect(hits.map((h) => h.sourceId)).not.toContain('GOV-BROKEN');

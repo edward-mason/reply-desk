@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { corpus, liveSources } from '@/lib/corpus';
-import { modelRun, outcomes, scorecard } from '@/lib/evaluate';
+import { modelRun, outcomes, scorecard, subjectRuleTrial } from '@/lib/evaluate';
 
 export const dynamic = 'force-static';
 
@@ -15,6 +15,7 @@ export function GET() {
     corpus: { readAt: corpus.generatedAt, mode: corpus.mode, sources: liveSources().length },
     model: modelRun ? { id: modelRun.model, ranAt: modelRun.generatedAt } : null,
     ...scorecard(),
+    subjectRuleTrial: subjectRuleTrial(),
     falseAlarms: all
       .filter((o) => !o.variant.seed && o.figure === 'false-alarm')
       .map((o) => ({
