@@ -1,0 +1,77 @@
+# Design note
+
+**Question.** Can a small tool hold a firm to the rule "no AI answer is relied on until it has been checked against the HMRC manual or a colleague", and can it be shown, with numbers, where that tool stops being enough?
+
+**Status.** Built, 2 December 2026. Edward approved the direction in conversation and asked for it to be built, so the section-by-section sign-off a design note would normally go through was skipped.
+
+## Why this, for this role
+
+The advert asks for someone who will raise clients per team member tenfold, learn the tax rules by doing the work, build things themselves with AI tools, exercise judgement on edge cases, and spot what will break. Stephen Wilks's own advice to applicants says the same in fewer words: get your hands dirty across accounting, engineering and hiring; be willing to learn the rules; be comfortable with things breaking.
+
+Two public facts pull against each other. Clients praise Novabook for fast answers from a named accountant. The role exists to multiply the number of clients each accountant serves. Something has to give, and Stephen has said in public what must not: he does not want AI answering clients, because a confident wrong answer costs someone a lot of money and a right one cannot be explained if nobody saw the steps.
+
+That leaves checking. A reply written by a person and checked in seconds against the manual keeps the speed and the name on the reply.
+
+## Options considered
+
+Scored 1 to 5. "Fit" is fit to the role as advertised. "Evidence" is how much of the problem can be shown from public material. "Provable" is whether the result can be measured without Novabook's data.
+
+| Option | Fit | Evidence | Provable | Why it lost or won |
+| --- | --- | --- | --- | --- |
+| Draft replies to client questions | 3 | 4 | 3 | The first idea. Dropped after reading Stephen's posts: it is the thing he warns against. |
+| **Check replies an accountant has written** | 5 | 4 | 5 | Maps onto his three jobs and one rule. Errors can be planted and counted. |
+| Chase clients for missing transaction answers | 3 | 2 | 2 | Novabook's product already asks these questions inside the transaction. |
+| Companies House deadline monitor | 3 | 3 | 4 | Useful and dull. Shows no judgement and no tax learning. |
+| Tracker for switching from a previous accountant | 4 | 3 | 1 | A real bottleneck, but it cannot be tested from outside. |
+| Capacity model or process redesign | 1 | 1 | 1 | The advert says it does not want strategy. |
+
+## Method
+
+Two layers, because they fail differently.
+
+**The figure check** uses no model. It picks out every amount, rate, time limit, date and head count in the reply and looks for a source sentence that carries the same figure and shares words with the reply's sentence. A hand-kept watch list catches figures that changed recently. It is cheap, instant and explainable, and it is blind to a real number attached to the wrong condition.
+
+**The model reading** is given the question, the reply and the retrieved passages. It must give a verdict on each statement with a quote copied from the source. The quote is then searched for in the source text. A verdict without a findable quote is shown as not relied on. This is the rule applied to the model itself.
+
+Search is BM25 over a corpus chosen by hand. With a few dozen pages and an exact vocabulary, keyword ranking is good enough, and a reviewer can see why a page was picked. Embeddings would be the next step at a few thousand pages, not before.
+
+## Data
+
+- **Sources.** 49 pages from HMRC's internal manuals and GOV.UK guidance, read through the GOV.UK Content API at build time. Open Government Licence v3.0.
+- **Test set.** 30 invented client questions across seven subjects, each with a reference reply, and 63 planted errors of five kinds.
+- **Watch list.** 25 figures that changed between April 2020 and April 2026.
+
+No client data is used anywhere.
+
+## How it is measured
+
+For each planted error: did a flag land on the planted text? For each reference reply: was a flag raised that should not have been? The figure check's score is computed at build time. The model's score comes from one recorded run, scored by a rule written before the run.
+
+The number to watch is not the catch rate. It is the count of planted errors that pass with every figure marked "found in source", because that is false assurance.
+
+## The process, before and after
+
+What the process looks like today is inferred from public material, not observed.
+
+| Step | Today (inferred) | With the check |
+| --- | --- | --- |
+| Client asks a question | Accountant reads it | Same |
+| Find the rule | From memory, a search, or a colleague | The retrieved paragraphs are on screen, dated |
+| Write the reply | Accountant writes it | Same |
+| Check the reply | Reread it; ask a colleague if unsure; sometimes run it through AI | Every figure traced or flagged in seconds; the colleague is asked only about what the tool could not back |
+| Send | Accountant sends | Same |
+| After a Budget | Each person updates their own memory | One person updates the watch list once |
+
+The waste the check removes is the colleague's time spent confirming figures that a page already confirms, and the rework when a stale figure reaches a client. How large either is at Novabook is not known from outside. Measuring it is the first week's job: run the check silently over a month of sent replies and count the flags.
+
+## Risks
+
+- **False assurance.** A green mark is read as "right". The interface never says approved, and shows the sentence so that it gets read.
+- **The watch list rots.** It is kept by hand. The runbook gives it an owner and a trigger.
+- **Sources disagree.** Found on the first day: GOV.UK's directors' loans guide and CTM61505 gave different section 455 rates. The manual is preferred and the lagging page carries a caveat.
+- **A small test set.** Thirty questions find holes. They do not support a percentage.
+- **The reference replies are unreviewed.** They were drafted by a model from the cited sources. An accountant has to read them.
+
+## Not in scope
+
+Drafting replies. Client data and integrations. Advice on what a client should do. Any claim about how Novabook's team works today beyond what it has published.

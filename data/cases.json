@@ -1,0 +1,386 @@
+[
+  {
+    "id": "vat-01",
+    "topic": "vat",
+    "title": "When to register for VAT",
+    "question": "Our revenue has picked up fast. Stripe shows about £84,000 over the last year, nearly all UK SaaS customers, and we have a £15,000 annual contract about to be invoiced. Do we have to register for VAT now, or can it wait until our year end?",
+    "reply": "It cannot wait until year end. The test is a rolling one: you must register once your taxable turnover for the last 12 months goes over £90,000, and you have to check it at the end of every month, not once a year. Once the new invoice is raised you will be over. You then have to register within 30 days of the end of the month in which you went over the threshold, and your registration takes effect from the first day of the second month after you went over. There is a second test as well: if you ever expect your taxable turnover to go over £90,000 in the next 30 days alone, you must register straight away. From the effective date you have to charge VAT on your sales, so tell me the invoice date and I will work out the exact dates.",
+    "sources": ["GOV-VAT-REGISTER", "GOV-VAT-THRESHOLDS"],
+    "guide": { "title": "When to register for VAT", "url": "https://start.novabook.com/register_for_vat" },
+    "seeds": [
+      { "id": "s1", "type": "stale-figure", "find": "for the last 12 months goes over £90,000", "replace": "for the last 12 months goes over £85,000", "note": "£85,000 was the registration threshold until 31 March 2024. It has been £90,000 since 1 April 2024." },
+      { "id": "s2", "type": "wrong-deadline", "find": "register within 30 days of the end of the month", "replace": "register within 90 days of the end of the month", "note": "The deadline is 30 days from the end of the month in which the threshold was passed, not 90." }
+    ]
+  },
+  {
+    "id": "vat-02",
+    "topic": "vat",
+    "title": "VAT on purchases made before registration",
+    "question": "We register for VAT next month. We bought laptops and monitors when we set up two years ago, and paid a design agency for our brand work about ten months ago. Can we claim the VAT back on those?",
+    "reply": "Partly. For goods, you can reclaim VAT on things you bought up to four years before registration, provided you still have them on hand when you register and they are used in the business, so the laptops and monitors should qualify. For services, the supply must have been received no more than six months before your registration date, so the agency work from ten months ago is too old. You make the claim on your first VAT return and you will need the original VAT invoices. Send them over and I will confirm which ones we can include.",
+    "sources": ["VIT32000"],
+    "guide": { "title": "When to register for VAT", "url": "https://start.novabook.com/register_for_vat" },
+    "seeds": [
+      { "id": "s1", "type": "wrong-figure", "find": "up to four years before registration", "replace": "up to six years before registration", "note": "The limit for goods still on hand is four years, not six." },
+      { "id": "s2", "type": "wrong-deadline", "find": "For services, the supply must have been received no more than six months before your registration date, so the agency work from ten months ago is too old.", "replace": "For services, the supply must have been received no more than twelve months before your registration date, so the agency work from ten months ago is in time.", "note": "The limit for services is six months, so the agency work is too old to claim." }
+    ]
+  },
+  {
+    "id": "vat-03",
+    "topic": "vat",
+    "title": "VAT on a client dinner and a staff party",
+    "question": "Two expenses from December: we took our three biggest UK clients to dinner, and we had a Christmas party for the team. Can we reclaim the VAT on both?",
+    "reply": "Only on the team party. VAT on business entertainment, which means hospitality you provide free to people who are not your employees, cannot be recovered, so the VAT on the client dinner is blocked however useful the evening was. VAT on entertainment for your own employees, such as a staff party, is input tax and can be recovered in full. If partners or other guests came to the party, only the part that relates to employees is recoverable, so let me know who attended and I will apportion it.",
+    "sources": ["VIT43200", "VIT43600"],
+    "seeds": [
+      { "id": "s1", "type": "wrong-condition", "find": "Only on the team party. VAT on business entertainment, which means hospitality you provide free to people who are not your employees, cannot be recovered, so the VAT on the client dinner is blocked however useful the evening was.", "replace": "Yes, on both. VAT on entertaining clients can be recovered where business was discussed, so the client dinner is fine as long as you keep a note of who attended and why.", "note": "VAT on entertaining UK clients is blocked whatever was discussed. There are no figures in this reply, so only a reader who checks conditions can catch it." }
+    ]
+  },
+  {
+    "id": "vat-04",
+    "topic": "vat",
+    "title": "Overseas suppliers and the reverse charge",
+    "question": "We are not VAT registered yet. Most of our costs are Google Ads and AWS, billed from Ireland and the US with no VAT on the invoices. Is there anything we need to do about VAT on those?",
+    "reply": "Nothing to pay today. Once you are registered, services you buy from suppliers outside the UK fall under the reverse charge: you act as if you were both the supplier and the customer, so you show the VAT as output tax in box 1 of your return and, where you can recover it, as input tax in box 4 of the same return. One thing to watch before then: the value of these services counts towards the VAT registration threshold even if you make no taxable sales yourself, so your overseas advertising and hosting spend has to be added to your UK sales when we test whether you have gone over £90,000 in the last 12 months.",
+    "sources": ["GOV-VAT-741A", "GOV-VAT-REGISTER"],
+    "seeds": [
+      { "id": "s1", "type": "missed-risk", "find": " One thing to watch before then: the value of these services counts towards the VAT registration threshold even if you make no taxable sales yourself, so your overseas advertising and hosting spend has to be added to your UK sales when we test whether you have gone over £90,000 in the last 12 months.", "replace": "", "note": "The reply leaves out that reverse charge services count towards the registration threshold. A business with heavy overseas spend can be forced to register sooner than its sales suggest." }
+    ]
+  },
+  {
+    "id": "vat-05",
+    "topic": "vat",
+    "title": "Is the Flat Rate Scheme worth joining?",
+    "question": "Someone told me the Flat Rate Scheme saves money for consultancies. We are a two-person software consultancy turning over about £120,000 with almost no costs apart from our own time. Should we join?",
+    "reply": "Probably not. You can join the Flat Rate Scheme if your taxable turnover is £150,000 or less, so you are eligible. But because you buy almost no goods you would be a limited cost business, which is the position when your goods cost less than 2% of your turnover, or less than £1,000 a year. Limited cost businesses pay a flat rate of 16.5% of their VAT-inclusive turnover, which leaves almost nothing over compared with ordinary VAT accounting. There is a 1% discount in your first year as a VAT-registered business, but it does not change the picture. I would stay on standard accounting unless your costs change.",
+    "sources": ["GOV-VAT-FRS-RATE", "GOV-VAT-THRESHOLDS"],
+    "seeds": [
+      { "id": "s1", "type": "wrong-condition", "find": "But because you buy almost no goods you would be a limited cost business, which is the position when your goods cost less than 2% of your turnover, or less than £1,000 a year. Limited cost businesses pay a flat rate of 16.5% of their VAT-inclusive turnover, which leaves almost nothing over compared with ordinary VAT accounting.", "replace": "The flat rate for computer and IT consultancy is 14.5% of your VAT-inclusive turnover, which leaves a useful margin compared with ordinary VAT accounting.", "note": "14.5% is a real flat rate, but a business with almost no goods is a limited cost business and pays 16.5%. The figure is right and the condition is wrong." },
+      { "id": "s2", "type": "wrong-figure", "find": "your goods cost less than 2% of your turnover", "replace": "your goods cost less than 5% of your turnover", "note": "The limited cost test is goods costing less than 2% of turnover." }
+    ]
+  },
+  {
+    "id": "pay-01",
+    "topic": "payroll",
+    "title": "Salary for a sole director",
+    "question": "I am the only director and the only person on payroll. What salary should I take this tax year, and can the company claim the Employment Allowance to cover the employer's National Insurance?",
+    "reply": "On the allowance, no. A company cannot claim where it has only one director and that director is the only employee liable for secondary Class 1 National Insurance, which is your position. That matters for the salary, because employer National Insurance is charged at 15% on pay above the secondary threshold of £5,000 a year. Many sole directors therefore take a salary of £12,570, the level of the primary threshold: you pay no employee National Insurance, the year still counts towards your State Pension because it is above the lower earnings limit of £6,708, and the company's employer National Insurance is deductible for Corporation Tax. The right figure depends on your other income, so tell me about anything else you earn before we fix it.",
+    "sources": ["GOV-EMPLOYER-RATES", "GOV-EA-ELIGIBILITY", "GOV-EA-AMOUNT"],
+    "guide": { "title": "Director salary and dividend tax calculator", "url": "https://start.novabook.com/director-salary-and-dividend-tax-calculator" },
+    "colleague": "The best salary depends on the director's other income and on whether a second employee is planned.",
+    "seeds": [
+      { "id": "s1", "type": "stale-figure", "find": "secondary threshold of £5,000 a year", "replace": "secondary threshold of £9,100 a year", "note": "£9,100 was the secondary threshold until 5 April 2025. It is £5,000 from 6 April 2025." },
+      { "id": "s2", "type": "stale-figure", "find": "is charged at 15% on pay", "replace": "is charged at 13.8% on pay", "note": "13.8% was the employer rate until 5 April 2025. It is 15% from 6 April 2025." },
+      { "id": "s3", "type": "wrong-condition", "find": "On the allowance, no. A company cannot claim where it has only one director and that director is the only employee liable for secondary Class 1 National Insurance, which is your position.", "replace": "On the allowance, yes. The company can claim Employment Allowance of up to £10,500 a year against its employer National Insurance, which will more than cover it.", "note": "A company whose only employee liable for secondary National Insurance is its sole director cannot claim. £10,500 is the right amount for an employer who can." }
+    ]
+  },
+  {
+    "id": "pay-02",
+    "topic": "payroll",
+    "title": "Employment Allowance for a growing group",
+    "question": "We now have six staff across the group's two companies and our employer NI bill last year was about £130,000. I thought you could not claim Employment Allowance above £100,000. Is that still right?",
+    "reply": "That rule has gone. From April 2025, employers paying more than £100,000 in Class 1 National Insurance can apply, so the size of last year's bill no longer rules you out. The allowance reduces your employer National Insurance by up to £10,500 for the tax year. Two points apply to you. Because your two companies are connected, only one company in the group can claim. And the claim can be made against one payroll only. Tell me which company carries most of the payroll and I will set the claim up there.",
+    "sources": ["GOV-EA-ELIGIBILITY", "GOV-EA-AMOUNT"],
+    "seeds": [
+      { "id": "s1", "type": "stale-figure", "find": "by up to £10,500 for the tax year", "replace": "by up to £5,000 for the tax year", "note": "£5,000 was the allowance until 5 April 2025. It is £10,500 from 6 April 2025." },
+      { "id": "s2", "type": "wrong-condition", "find": "Because your two companies are connected, only one company in the group can claim.", "replace": "Because you have two companies, each can make its own claim, which doubles the benefit.", "note": "Connected companies share one allowance. Only one company in the group can claim." }
+    ]
+  },
+  {
+    "id": "pay-03",
+    "topic": "payroll",
+    "title": "Christmas party and thank-you vouchers",
+    "question": "We are planning a Christmas party at about £140 a head including partners, and I would like to give each of the team a £75 gift voucher as a thank-you for hitting our targets. Any tax problems?",
+    "reply": "The party is fine; the vouchers are not. An annual party that is open to all your employees is exempt as long as the cost is no more than £150 per head, and that figure includes VAT and is worked out by dividing the total cost by everyone who attends, guests included. Be careful near the limit. It is an exemption, not an allowance, so if the cost goes over £150 the whole amount is taxable, not just the excess. The vouchers fail the trivial benefits rules on two counts: a trivial benefit must cost no more than £50, and it must not be given in recognition of particular services, which a thank-you for hitting targets is. I would put the thank-you through payroll as a bonus instead.",
+    "sources": ["EIM21690", "EIM21864"],
+    "guide": { "title": "Which expenses can go through my business", "url": "https://start.novabook.com/expenses-what-to-know" },
+    "seeds": [
+      { "id": "s1", "type": "wrong-figure", "find": "the cost is no more than £150 per head, and", "replace": "the cost is no more than £250 per head, and", "note": "The annual party exemption is £150 per head, including VAT." },
+      { "id": "s2", "type": "wrong-condition", "find": "so if the cost goes over £150 the whole amount is taxable, not just the excess", "replace": "so if the cost goes over £150 only the excess is taxable", "note": "The £150 is an exemption, not an allowance. Over the limit, the full cost per head is taxable. The figure is right and the rule attached to it is wrong." },
+      { "id": "s3", "type": "wrong-figure", "find": "a trivial benefit must cost no more than £50", "replace": "a trivial benefit must cost no more than £100", "note": "The trivial benefit limit is £50." }
+    ]
+  },
+  {
+    "id": "pay-04",
+    "topic": "payroll",
+    "title": "Mileage for an employee's own car",
+    "question": "One of our engineers drives her own car to client sites, roughly 12,000 business miles a year. What can we pay her per mile without it being taxed?",
+    "reply": "You can pay her the approved mileage rates free of tax. For a car that is 55p a mile for the first 10,000 business miles in the tax year and 25p a mile after that. The 55p rate is new from 6 April 2026; it was 45p before, so any expenses policy written earlier needs updating. If you pay more than the approved amount, the excess has to be reported on a P11D or added to her pay and taxed.",
+    "sources": ["GOV-MILEAGE", "GOV-EMPLOYER-RATES"],
+    "seeds": [
+      { "id": "s1", "type": "stale-figure", "find": "For a car that is 55p a mile for the first 10,000 business miles in the tax year and 25p a mile after that. The 55p rate is new from 6 April 2026; it was 45p before, so any expenses policy written earlier needs updating.", "replace": "For a car that is 45p a mile for the first 10,000 business miles in the tax year and 25p a mile after that.", "note": "45p was the rate until 5 April 2026. It is 55p for the first 10,000 business miles from 6 April 2026." },
+      { "id": "s2", "type": "wrong-figure", "find": "for the first 10,000 business miles in the tax year", "replace": "for the first 15,000 business miles in the tax year", "note": "The higher rate applies to the first 10,000 business miles." }
+    ]
+  },
+  {
+    "id": "pay-05",
+    "topic": "payroll",
+    "title": "Reporting a benefit on a P11D",
+    "question": "We gave two employees private medical insurance from last April and have not reported it anywhere. What do we need to file, and when?",
+    "reply": "You report it after the end of the tax year on a P11D for each employee, with a P11D(b) showing the total Class 1A National Insurance the company owes. Both are due by 6 July, and each employee must have a copy of their information by the same date. The Class 1A National Insurance itself is payable by 22 July if you pay electronically, or 19 July by cheque. A late P11D(b) is penalised at £100 per 50 employees for each month or part month it is late, so this is worth doing on time. If you would rather not file P11Ds every year, ask me about payrolling the benefit instead.",
+    "sources": ["GOV-P11D-DEADLINES"],
+    "guide": { "title": "Do we need a P11D", "url": "https://start.novabook.com/p11d" },
+    "seeds": [
+      { "id": "s1", "type": "wrong-deadline", "find": "Both are due by 6 July", "replace": "Both are due by 31 July", "note": "P11D and P11D(b) are due by 6 July." },
+      { "id": "s2", "type": "wrong-deadline", "find": "payable by 22 July if you pay electronically, or 19 July by cheque", "replace": "payable by 22 October if you pay electronically, or 19 October by cheque", "note": "22 October and 19 October are real dates on the same page, but they belong to PAYE Settlement Agreements. Class 1A is due by 22 July, or 19 July by cheque." }
+    ]
+  },
+  {
+    "id": "pay-06",
+    "topic": "payroll",
+    "title": "Paying towards home working costs",
+    "question": "Our team is fully remote. Can we pay everyone something towards their home office bills without it being taxed, and do they need to send us receipts?",
+    "reply": "Yes, and no receipts are needed at the standard rate. Where an employee works regularly at home under a homeworking arrangement, you can pay £6 a week, or £26 a month for monthly paid staff, towards their additional household expenses without tax and without them keeping records of the extra spending. You can pay more than that, but then you have to be able to justify the higher amount with evidence of the actual additional costs.",
+    "sources": ["EIM01476"],
+    "guide": { "title": "Which expenses can go through my business", "url": "https://start.novabook.com/expenses-what-to-know" },
+    "seeds": [
+      { "id": "s1", "type": "stale-figure", "find": "you can pay £6 a week, or £26 a month for monthly paid staff", "replace": "you can pay £4 a week, or £18 a month for monthly paid staff", "note": "£4 a week and £18 a month applied until 5 April 2020. The manual still shows them as history, which is how an old figure gets copied. The rates are £6 and £26." }
+    ]
+  },
+  {
+    "id": "ct-01",
+    "topic": "corporation-tax",
+    "title": "Corporation Tax rate with associated companies",
+    "question": "The group now has four companies under my control, all trading. This one will make about £60,000 profit this year. Which Corporation Tax rate applies?",
+    "reply": "Not 19%, because of the other companies. The small profits rate of 19% applies to profits of £50,000 or less and the main rate of 25% to profits above £250,000, with Marginal Relief in between. But those limits are shared across associated companies. With three other associated companies the limits are divided by four, which gives £12,500 and £62,500. Your £60,000 falls between the two, so you pay the main rate less a small amount of Marginal Relief. Send me the group structure and I will run the calculation.",
+    "sources": ["GOV-CT-RATES", "GOV-CT-MARGINAL"],
+    "seeds": [
+      { "id": "s1", "type": "wrong-condition", "find": "Not 19%, because of the other companies. The small profits rate of 19% applies to profits of £50,000 or less and the main rate of 25% to profits above £250,000, with Marginal Relief in between. But those limits are shared across associated companies. With three other associated companies the limits are divided by four, which gives £12,500 and £62,500. Your £60,000 falls between the two, so you pay the main rate less a small amount of Marginal Relief.", "replace": "Close to 19%. The small profits rate of 19% applies to profits of £50,000 or less and the main rate of 25% to profits above £250,000, with Marginal Relief in between. Each company has its own limits, so with £60,000 of profit you are only a little over the lower limit and will pay slightly more than 19%.", "note": "Associated companies share the limits. With three others the limits are £12,500 and £62,500, so £60,000 is taxed close to the main rate. Every figure in the wrong reply is a real one." },
+      { "id": "s2", "type": "wrong-figure", "find": "to profits above £250,000, with", "replace": "to profits above £300,000, with", "note": "The upper limit is £250,000." }
+    ]
+  },
+  {
+    "id": "ct-02",
+    "topic": "corporation-tax",
+    "title": "Deadlines for a first period longer than 12 months",
+    "question": "We incorporated on 11 May last year and our first accounts run to 31 May this year. When is the Corporation Tax due and when do we file?",
+    "reply": "Because your first accounts cover more than 12 months, you have two Corporation Tax periods, not one. A tax return cannot cover more than 12 months, so we file one return for the first 12 months and a second for the remaining weeks. Each period has its own deadlines: the tax is due 9 months and 1 day after the end of the period, and the return is due 12 months after the end of the period. Separately, your first accounts have to reach Companies House within 21 months of the date you registered the company. I will put all the dates in your calendar once you confirm the incorporation date.",
+    "sources": ["GOV-FIRST-ACCOUNTS", "GOV-ACCOUNTS-DEADLINES", "GOV-CT-PAY", "GOV-CT-RETURN"],
+    "seeds": [
+      { "id": "s1", "type": "wrong-deadline", "find": "the tax is due 9 months and 1 day after the end of the period, and the return is due 12 months after the end of the period", "replace": "the return is due 9 months and 1 day after the end of the period, and the tax is due 12 months after the end of the period", "note": "The two deadlines are swapped. Tax is due 9 months and 1 day after the period ends; the return is due 12 months after. Both figures appear in the sources, so a figure check alone cannot see the swap." },
+      { "id": "s2", "type": "wrong-figure", "find": "within 21 months of the date you registered", "replace": "within 24 months of the date you registered", "note": "First accounts are due 21 months after the date of registration." },
+      { "id": "s3", "type": "wrong-condition", "find": "you have two Corporation Tax periods, not one. A tax return cannot cover more than 12 months, so we file one return for the first 12 months and a second for the remaining weeks. Each period has its own deadlines:", "replace": "you still file a single Company Tax Return covering the whole period, since it is your first. The deadlines are:", "note": "A Company Tax Return cannot cover more than 12 months. A longer first period needs two returns, each with its own deadlines." }
+    ]
+  },
+  {
+    "id": "ct-03",
+    "topic": "dividends-expenses",
+    "title": "A director's loan taken after April 2026",
+    "question": "I took £40,000 out of the company in June 2026 to cover a house deposit. It is not salary or dividends. Our year end is 31 December. What does that cost us?",
+    "reply": "It is a director's loan, and the cost depends on whether you repay it in time. If the loan is still outstanding 9 months and 1 day after the year end, the company has to pay a tax charge on it under section 455. Because you borrowed the money after 6 April 2026, the rate is 35.75% of the amount outstanding; the 33.75% you may have seen quoted applies only to loans made before that date. The company can reclaim that tax once the loan is repaid, though not straight away. Separately, because you owe the company more than £10,000, the loan is a benefit in kind unless you pay interest on it at the official rate, which means a P11D and Class 1A National Insurance. If you plan to clear the loan with a dividend, we first need to check the company has the profits to pay one.",
+    "sources": ["CTM61505", "GOV-DIRECTORS-LOANS", "GOV-TAKING-MONEY-OUT"],
+    "guide": { "title": "How and when to issue dividends", "url": "https://start.novabook.com/how-and-when-to-issue-dividends" },
+    "colleague": "Whether a dividend can clear the loan depends on the company's distributable profits, which needs the accounts.",
+    "seeds": [
+      { "id": "s1", "type": "stale-figure", "find": "Because you borrowed the money after 6 April 2026, the rate is 35.75% of the amount outstanding; the 33.75% you may have seen quoted applies only to loans made before that date.", "replace": "The section 455 rate is 33.75% of the loan outstanding.", "note": "33.75% applies to loans made from 6 April 2022 to 5 April 2026. This loan was made in June 2026, so the rate is 35.75%. GOV.UK's own guide to directors' loans still showed only 33.75% on 2 December 2026, so a reply checked against that page alone would pass." },
+      { "id": "s2", "type": "wrong-figure", "find": "because you owe the company more than £10,000, the loan", "replace": "because you owe the company more than £15,000, the loan", "note": "The benefit in kind threshold is £10,000. £15,000 appears on the same GOV.UK page for a different rule." },
+      { "id": "s3", "type": "missed-risk", "find": " If you plan to clear the loan with a dividend, we first need to check the company has the profits to pay one.", "replace": "", "note": "The reply leaves out that a dividend used to clear the loan must be covered by available profits." }
+    ]
+  },
+  {
+    "id": "ct-04",
+    "topic": "corporation-tax",
+    "title": "A first R&D claim for a loss-making company",
+    "question": "We have never claimed R&D relief. Our year ended 30 June 2026, we made a loss, and around 40% of our costs were R&D. What do we need to do, and by when?",
+    "reply": "Two things, and the first has a hard deadline. Because this is your first claim, you must send HMRC a claim notification form within 6 months of the end of the period of account. Your period ended on 30 June, so that window closes at the end of December, and if the form is not in by then the claim is invalid. Before the Company Tax Return is filed we also send the additional information form with the project details. On the relief itself: for accounting periods beginning on or after 1 April 2024 the merged scheme gives a 20% expenditure credit, but a loss-making company whose R&D spend is at least 30% of its total expenditure can use enhanced R&D intensive support instead. That gives an additional deduction of 86% and a payable credit of up to 14.5% of the surrenderable loss. At roughly 40% you look to be over the intensity line, but the calculation counts connected companies too, so I will work it through before we rely on it.",
+    "sources": ["GOV-RD-NOTIFY", "GOV-RD-MERGED", "GOV-RD-AIF"],
+    "guide": { "title": "R&D Tax Relief", "url": "https://start.novabook.com/r-and-d-tax-relief" },
+    "colleague": "The intensity test counts connected companies' expenditure, and the notification rule changes for claims made on or after 1 April 2027.",
+    "seeds": [
+      { "id": "s1", "type": "wrong-deadline", "find": "within 6 months of the end of the period of account", "replace": "within 12 months of the end of the period of account", "note": "The claim notification form is due within 6 months of the end of the period of account." },
+      { "id": "s2", "type": "stale-figure", "find": "at least 30% of its total expenditure", "replace": "at least 40% of its total expenditure", "note": "40% was the intensity threshold for periods beginning before 1 April 2024. It is 30% now. The client's own figure happens to be 40%, so the stale number looks like theirs." },
+      { "id": "s3", "type": "wrong-condition", "find": "Your period ended on 30 June, so that window closes at the end of December, and if the form is not in by then the claim is invalid.", "replace": "There is no rush on that: the form can go in with the Company Tax Return.", "note": "The notification window closes 6 months after the period ends. A claim without it is invalid." }
+    ]
+  },
+  {
+    "id": "ct-05",
+    "topic": "corporation-tax",
+    "title": "Deducting equipment and a car",
+    "question": "We are about to spend £45,000 on servers and laptops, and £30,000 on a car for our sales lead. Can we deduct it all this year?",
+    "reply": "The servers and laptops, yes. The Annual Investment Allowance lets you deduct the full cost of most plant and machinery in the year you buy it, up to £1 million a year, so the £45,000 comes off this year's profits. The car is different. Business cars do not qualify for the Annual Investment Allowance; they go into a pool and are written down over time. The main pool rate for companies is 14% a year from 1 April 2026, down from 18%, and the special rate pool is 6%. Which pool a car goes into depends on its CO2 emissions, so send me the model and I will tell you the rate.",
+    "sources": ["GOV-AIA", "GOV-WDA-RATES", "GOV-CA-CARS"],
+    "guide": { "title": "Annual Investment Allowance (AIA)", "url": "https://start.novabook.com/annual-investment-allowance" },
+    "seeds": [
+      { "id": "s1", "type": "stale-figure", "find": "The main pool rate for companies is 14% a year from 1 April 2026, down from 18%, and the special rate pool is 6%.", "replace": "The main pool rate is 18% a year and the special rate pool is 6%.", "note": "18% was the main pool rate until 31 March 2026. It is 14% for companies from 1 April 2026." },
+      { "id": "s2", "type": "wrong-condition", "find": "The car is different. Business cars do not qualify for the Annual Investment Allowance; they go into a pool and are written down over time. The main pool rate for companies is 14% a year from 1 April 2026, down from 18%, and the special rate pool is 6%. Which pool a car goes into depends on its CO2 emissions, so send me the model and I will tell you the rate.", "replace": "The car qualifies in the same way, so the £30,000 comes off this year's profits as well.", "note": "Business cars do not qualify for the Annual Investment Allowance. The only figure in the wrong sentence is the client's own." }
+    ]
+  },
+  {
+    "id": "ct-06",
+    "topic": "corporation-tax",
+    "title": "Costs incurred before trading began",
+    "question": "We incorporated in early 2025 but did not make our first sale until this October. In between we spent about £18,000 on market research, hosting and legal fees. Is any of that deductible, given we were not trading yet?",
+    "reply": "Yes, most of it should be. Expenditure a company incurs in the seven years before it starts to trade can be deducted, as long as it is revenue expenditure incurred wholly and exclusively for the trade and would have been deductible had you already been trading. Market research, hosting and routine legal fees normally pass that test. Two things do not come in this way: capital expenditure, such as equipment, which is dealt with through capital allowances, and trading stock bought in advance. Send me the list and I will split it.",
+    "sources": ["BIM46351"],
+    "seeds": [
+      { "id": "s1", "type": "wrong-figure", "find": "in the seven years before it starts to trade", "replace": "in the three years before it starts to trade", "note": "Relief covers expenditure incurred within seven years before the trade starts." },
+      { "id": "s2", "type": "wrong-condition", "find": "Two things do not come in this way: capital expenditure, such as equipment, which is dealt with through capital allowances, and trading stock bought in advance.", "replace": "The same goes for equipment you bought in that period, which can be deducted in full as a pre-trading expense.", "note": "Capital expenditure gets no relief under the pre-trading rule. It is dealt with through capital allowances." }
+    ]
+  },
+  {
+    "id": "seis-01",
+    "topic": "seis-eis",
+    "title": "Do we qualify for SEIS, and how much?",
+    "question": "We want to raise our first round under SEIS. We have been trading for 14 months, have 6 staff and about £120,000 in the bank. How much can we raise, and do we qualify?",
+    "reply": "On those facts you are inside the limits. A company can raise up to £250,000 under SEIS in total. To qualify, the trade must be less than 3 years old, the company must have gross assets of no more than £350,000 when the shares are issued, and it must have fewer than 25 full-time equivalent employees. One thing to plan around: a company that has already had EIS or VCT investment cannot use SEIS, so if this round mixes the two schemes the SEIS shares have to be issued first. The money also has to be spent on the qualifying trade within 3 years of the share issue. I would apply for advance assurance before you take any money, so investors know where they stand.",
+    "sources": ["GOV-SEIS-COMPANY", "GOV-EIS-COMPANY"],
+    "guide": { "title": "What is SEIS/EIS and do I qualify", "url": "https://start.novabook.com/what-is-seis" },
+    "seeds": [
+      { "id": "s1", "type": "stale-figure", "find": "raise up to £250,000 under SEIS", "replace": "raise up to £150,000 under SEIS", "note": "£150,000 was the SEIS limit for shares issued before 6 April 2023. It is £250,000 now." },
+      { "id": "s2", "type": "stale-figure", "find": "the trade must be less than 3 years old", "replace": "the trade must be less than 2 years old", "note": "The age limit for the trade was 2 years before 6 April 2023. It is 3 years now." },
+      { "id": "s3", "type": "stale-figure", "find": "gross assets of no more than £350,000", "replace": "gross assets of no more than £200,000", "note": "£200,000 was the SEIS gross assets limit before 6 April 2023. It is £350,000 now. £200,000 is also the current investor limit, so the number looks familiar." },
+      { "id": "s4", "type": "wrong-condition", "find": "a company that has already had EIS or VCT investment cannot use SEIS, so if this round mixes the two schemes the SEIS shares have to be issued first", "replace": "if this round mixes SEIS and EIS the order does not matter, as long as both sets of shares are issued in the same tax year", "note": "A company that has already received EIS or VCT investment cannot use SEIS, so the SEIS shares must be issued first." }
+    ]
+  },
+  {
+    "id": "seis-02",
+    "topic": "seis-eis",
+    "title": "Can a founder and an angel both claim SEIS?",
+    "question": "I am a founder and paid director holding 45% of the company. An angel who has no other involvement with us wants to put in £50,000 alongside me. Can we both get SEIS relief on new shares?",
+    "reply": "Different answers for the two of you. Being a director does not stop someone claiming under SEIS, unlike EIS, where a paid director usually cannot claim. Your problem is the size of your stake: an investor who holds more than 30% of the company's shares or voting rights, counting anything held by associates, cannot claim the relief. At 45% you are well over that line. The angel is in a better position. With no other connection to the company, they can claim Income Tax relief of 50% of what they invest, up to the SEIS annual limit of £200,000, provided they keep the shares for at least 3 years. Ask them to confirm they are not an employee of the company and are not connected to any existing shareholder.",
+    "sources": ["GOV-VCS-INVESTORS", "GOV-SEIS-COMPANY"],
+    "seeds": [
+      { "id": "s1", "type": "wrong-condition", "find": "Your problem is the size of your stake: an investor who holds more than 30% of the company's shares or voting rights, counting anything held by associates, cannot claim the relief. At 45% you are well over that line. The angel is in a better position. With no other connection", "replace": "Your stake is not a problem either, because the ownership limit applies only under EIS. The angel is in the same position. With no other connection", "note": "The 30% limit applies to SEIS as well as EIS. A founder holding 45% cannot claim." },
+      { "id": "s2", "type": "stale-figure", "find": "up to the SEIS annual limit of £200,000", "replace": "up to the SEIS annual limit of £100,000", "note": "£100,000 was the investor limit before 6 April 2023. It is £200,000 now. £100,000 still appears on the same page for a different relief." }
+    ]
+  },
+  {
+    "id": "seis-03",
+    "topic": "seis-eis",
+    "title": "An advance subscription agreement for SEIS",
+    "question": "An angel wants to send us £50,000 now on an advance subscription agreement and take SEIS shares when we close the round next year. Our lawyer's draft says the money is repayable if the round does not close within 12 months. Is that acceptable for SEIS?",
+    "reply": "Not as drafted. HMRC will only accept an advance subscription agreement for SEIS if the subscription payment cannot be refunded under any circumstances, the agreement cannot be varied, cancelled or assigned, it bears no interest charge, and it has a longstop date by which the shares must be issued. HMRC expects that longstop date to be no more than 6 months from the date the agreement is entered into. Your draft fails twice: the money is repayable, and the period is 12 months. Ask your lawyer to remove the repayment right and bring the longstop down to 6 months, and get the agreement in front of HMRC with the advance assurance application before the angel pays.",
+    "sources": ["VCM33025", "VCM12025"],
+    "seeds": [
+      { "id": "s1", "type": "wrong-figure", "find": "HMRC expects that longstop date to be no more than 6 months from the date the agreement is entered into. Your draft fails twice: the money is repayable, and the period is 12 months. Ask your lawyer to remove the repayment right and bring the longstop down to 6 months,", "replace": "HMRC expects that longstop date to be no more than 12 months from the date the agreement is entered into, so your period is fine. Your draft fails on one point: the money is repayable. Ask your lawyer to remove the repayment right,", "note": "HMRC expects a longstop of no more than 6 months. The wrong reply repeats the client's own 12 months back to them, so every figure in it is one the client supplied." }
+    ]
+  },
+  {
+    "id": "seis-04",
+    "topic": "seis-eis",
+    "title": "Does the EIS annual cap bite on a Series A?",
+    "question": "We are planning a £7 million Series A next spring and want as much of it as possible to be EIS-eligible. We raised £1.5 million under EIS two years ago, have 60 staff and gross assets of about £9 million. Does the £5 million annual cap bite?",
+    "reply": "It no longer bites. A company can now raise up to £10 million in any 12-month period through the venture capital schemes, and up to £24 million over its lifetime, so a £7 million round fits within the annual limit and your earlier £1.5 million counts towards the lifetime figure. You are also inside the size tests: gross assets must be no more than £30 million before the share issue and £35 million immediately after it, and you must have fewer than 250 full-time equivalent employees. Two conditions need a proper look before we tell investors anything. The investment normally has to be within 7 years of your first commercial sale, and the money has to be spent within 2 years. Tell me when you made your first sale.",
+    "sources": ["GOV-EIS-COMPANY"],
+    "guide": { "title": "What is SEIS/EIS and do I qualify", "url": "https://start.novabook.com/what-is-seis" },
+    "colleague": "The 7-year test has exceptions, and the old limits still apply to a few specified companies.",
+    "seeds": [
+      { "id": "s1", "type": "stale-figure", "find": "It no longer bites. A company can now raise up to £10 million in any 12-month period through the venture capital schemes, and up to £24 million over its lifetime, so a £7 million round fits within the annual limit and", "replace": "It does. A company can raise up to £5 million in any 12-month period through the venture capital schemes, and up to £12 million over its lifetime, so only £5 million of the round can be EIS-eligible, and", "note": "£5 million and £12 million were the limits before 6 April 2026. They are £10 million and £24 million now. The client arrived believing the old cap, so the stale figure reads as their own." },
+      { "id": "s2", "type": "stale-figure", "find": "no more than £30 million before the share issue and £35 million immediately after it", "replace": "no more than £15 million before the share issue and £16 million immediately after it", "note": "£15 million and £16 million were the gross assets limits before 6 April 2026. They are £30 million and £35 million now. The old figures still appear on the page for specified companies." }
+    ]
+  },
+  {
+    "id": "emi-01",
+    "topic": "emi",
+    "title": "Who can be granted EMI options",
+    "question": "We want to grant EMI options to three people: a full-time engineer, a designer who works for us two days a week alongside freelance work for other clients, and a contractor who invoices through her own company. Are they all eligible?",
+    "reply": "Only the engineer is simple. EMI options can only be granted to employees, so the contractor is out unless she becomes an employee; the usual alternative for her is an unapproved option, which has none of the EMI tax advantages. For employees there is a working time test: they must be required to work at least 25 hours a week for the company or, if less, 75% of their working time. Your designer does not meet the 25 hours on two days a week, so it turns on the 75% test, and her freelance work counts as working time for that calculation. Find out her typical weekly hours on other work and I will run the numbers.",
+    "sources": ["ETASSUM53020", "ETASSUM50100"],
+    "guide": { "title": "Setting up share option plans", "url": "https://start.novabook.com/things-to-know-when-creating-an-emi-scheme" },
+    "seeds": [
+      { "id": "s1", "type": "wrong-figure", "find": "they must be required to work at least 25 hours a week for the company or, if less, 75% of their working time. Your designer does not meet the 25 hours on two days a week", "replace": "they must be required to work at least 20 hours a week for the company or, if less, 75% of their working time. Your designer does not meet the 20 hours on two days a week", "note": "The working time requirement is 25 hours a week or, if less, 75% of working time." },
+      { "id": "s2", "type": "wrong-condition", "find": "EMI options can only be granted to employees, so the contractor is out unless she becomes an employee; the usual alternative for her is an unapproved option, which has none of the EMI tax advantages.", "replace": "EMI options can be granted to contractors as well as employees, so the contractor qualifies provided she meets the working time test.", "note": "EMI options can only be granted to employees." }
+    ]
+  },
+  {
+    "id": "emi-02",
+    "topic": "emi",
+    "title": "Are we still too big for EMI?",
+    "question": "We are at 280 employees after the acquisition, with gross assets of about £45 million. I was told two years ago we were too big for EMI. Is that still true, and how much can we grant?",
+    "reply": "It was true then; it is not now. For options granted on or after 6 April 2026 a company can use EMI if it has fewer than 500 employees and gross assets of no more than £120 million. On your figures you are inside both. There are two caps on the options themselves. Each employee can hold options over shares worth up to £250,000 at the date of grant, and the company can have no more than £6 million of unexercised EMI options in total. The other qualifying conditions still apply, so I would check the group structure after the acquisition before you grant anything.",
+    "sources": ["ETASSUM50100", "ETASSUM51060", "ETASSUM52060", "ETASSUM52070"],
+    "guide": { "title": "Setting up share option plans", "url": "https://start.novabook.com/things-to-know-when-creating-an-emi-scheme" },
+    "colleague": "Whether the company is still independent and its subsidiaries qualify after an acquisition is a question of fact.",
+    "seeds": [
+      { "id": "s1", "type": "stale-figure", "find": "It was true then; it is not now. For options granted on or after 6 April 2026 a company can use EMI if it has fewer than 500 employees and gross assets of no more than £120 million. On your figures you are inside both.", "replace": "It is still true. A company can use EMI only if it has fewer than 250 employees and gross assets of no more than £30 million. On your figures you are outside both.", "note": "250 employees and £30 million were the limits for options granted before 6 April 2026. They are 500 and £120 million now. The manual shows old and new side by side." },
+      { "id": "s2", "type": "stale-figure", "find": "no more than £6 million of unexercised EMI options", "replace": "no more than £3 million of unexercised EMI options", "note": "£3 million was the company-wide limit before 6 April 2026. It is £6 million now." }
+    ]
+  },
+  {
+    "id": "emi-03",
+    "topic": "emi",
+    "title": "Have we missed the EMI notification deadline?",
+    "question": "We granted EMI options to four employees on 12 May 2026. Our last accountant said we had 92 days to tell HMRC. Have we missed it?",
+    "reply": "No. The 92-day rule applies only to options granted before 6 April 2024. For options granted on or after that date, the grant must be notified by 6 July following the end of the tax year in which the options were granted, which for a May 2026 grant means 6 July 2027. It still matters to get it right: if the deadline is missed, the options lose their EMI tax advantages unless HMRC accepts there was a reasonable excuse. I would notify now, while the grant paperwork and the valuation are to hand.",
+    "sources": ["ETASSUM50100", "ETASSUM56010", "GOV-EMI-NOTIFY"],
+    "seeds": [
+      { "id": "s1", "type": "stale-figure", "find": "No. The 92-day rule applies only to options granted before 6 April 2024. For options granted on or after that date, the grant must be notified by 6 July following the end of the tax year in which the options were granted, which for a May 2026 grant means 6 July 2027.", "replace": "Yes. A grant has to be notified to HMRC within 92 days, and for a 12 May grant that ran out in August.", "note": "92 days applied to options granted before 6 April 2024. This grant must be notified by 6 July 2027. The client supplied the 92 days, so the stale figure reads as theirs." },
+      { "id": "s2", "type": "wrong-deadline", "find": "the grant must be notified by 6 July following the end of the tax year in which the options were granted, which for a May 2026 grant means 6 July 2027", "replace": "the grant must be notified by 31 January following the end of the tax year in which the options were granted, which for a May 2026 grant means 31 January 2028", "note": "The deadline is 6 July following the end of the tax year of grant." }
+    ]
+  },
+  {
+    "id": "ch-01",
+    "topic": "companies-house",
+    "title": "First accounts and late filing penalties",
+    "question": "We registered the company on 3 June 2025 and have not filed any accounts yet. What is the deadline, and what happens if we are late?",
+    "reply": "Your first accounts must reach Companies House within 21 months of the date you registered the company, which catches founders out because it runs from incorporation, not from your year end. After the first year the deadline is 9 months after the end of each financial year. If accounts are late the penalty is automatic: £150 if they are up to 1 month late, £375 for 1 to 3 months, £750 for 3 to 6 months and £1,500 if they are more than 6 months late. The penalty is doubled if your accounts are late two years in a row. Send me the bank statements this week and we will file well inside the deadline.",
+    "sources": ["GOV-ACCOUNTS-DEADLINES", "GOV-CH-PENALTIES"],
+    "seeds": [
+      { "id": "s1", "type": "wrong-deadline", "find": "within 21 months of the date you registered the company", "replace": "within 18 months of the date you registered the company", "note": "First accounts are due 21 months after the date of registration." },
+      { "id": "s2", "type": "wrong-figure", "find": "£150 if they are up to 1 month late", "replace": "£100 if they are up to 1 month late", "note": "The penalty for accounts up to 1 month late is £150." },
+      { "id": "s3", "type": "missed-risk", "find": " The penalty is doubled if your accounts are late two years in a row.", "replace": "", "note": "The reply leaves out that the penalty doubles when accounts are late two years running." }
+    ]
+  },
+  {
+    "id": "ch-02",
+    "topic": "companies-house",
+    "title": "What a confirmation statement is and costs",
+    "question": "Companies House emailed about a confirmation statement. Is that the same as our accounts, how often do we do it and what does it cost?",
+    "reply": "It is separate from the accounts. A confirmation statement confirms that the details Companies House holds about the company, such as its directors, registered office and shareholders, are up to date. You must file at least one every 12 months, and you can file up to 14 days after the end of the review period. It costs £50 to file online, or £110 by post. Do not ignore it: you can be fined up to £5,000 and the company may be struck off if it is not filed. If the company has more than one director you will need each director's personal code before filing, so make sure everyone has verified their identity.",
+    "sources": ["GOV-CH-CONFIRMATION", "GOV-CH-CS-FILE"],
+    "seeds": [
+      { "id": "s1", "type": "wrong-figure", "find": "It costs £50 to file online", "replace": "It costs £34 to file online", "note": "The online fee is £50." },
+      { "id": "s2", "type": "wrong-deadline", "find": "you can file up to 14 days after the end of the review period", "replace": "you can file up to 28 days after the end of the review period", "note": "The statement can be filed up to 14 days after the review period ends." }
+    ]
+  },
+  {
+    "id": "ch-03",
+    "topic": "companies-house",
+    "title": "Filings after issuing shares in a round",
+    "question": "We closed our seed round on Friday and issued shares to eleven investors. Our lawyers handled the documents. Is there anything left for us to file?",
+    "reply": "Check with the lawyers who is filing the return of allotment, because the clock has started. When a company issues more shares it must tell Companies House within a month, with an updated statement of capital. You also need to update the register of members and issue share certificates. If the round changes who has significant control of the company, the register of people with significant control changes too, and that has to be reported within 14 days.",
+    "sources": ["GOV-CH-CHANGES"],
+    "guide": { "title": "Step 2: Issue your shares", "url": "https://start.novabook.com/steps-to-issue-your-shares" },
+    "seeds": [
+      { "id": "s1", "type": "wrong-deadline", "find": "it must tell Companies House within a month", "replace": "it must tell Companies House within three months", "note": "New shares must be reported within a month." },
+      { "id": "s2", "type": "missed-risk", "find": " If the round changes who has significant control of the company, the register of people with significant control changes too, and that has to be reported within 14 days.", "replace": "", "note": "The reply leaves out that a round can change who has significant control, which must be reported within 14 days." }
+    ]
+  },
+  {
+    "id": "ch-04",
+    "topic": "companies-house",
+    "title": "Identity verification for a new director",
+    "question": "We are appointing a new non-executive director next week. Our company secretary mentioned identity verification. What does the director need to do?",
+    "reply": "She needs to verify her identity with Companies House before the appointment is filed. Verification applies to directors and to people with significant control. Once she has verified she receives a Companies House personal code. That code is personal to her, not to the company, and we need it for her appointment filing. She should share it only with people she trusts to file for her. If she will also be a person with significant control, the same code is used for that, and it has to be provided within 14 days of her being added to the register.",
+    "sources": ["GOV-CH-IDV"],
+    "seeds": [
+      { "id": "s1", "type": "wrong-deadline", "find": "She needs to verify her identity with Companies House before the appointment is filed.", "replace": "She has 28 days after the appointment is filed to verify her identity with Companies House.", "note": "A new director's personal code goes in with the appointment filing, so she must verify first." },
+      { "id": "s2", "type": "wrong-condition", "find": "That code is personal to her, not to the company, and we need it for her appointment filing.", "replace": "The code belongs to the company, so we can reuse the one issued for your existing directors.", "note": "A personal code belongs to the individual, not to the company." }
+    ]
+  },
+  {
+    "id": "div-01",
+    "topic": "dividends-expenses",
+    "title": "Paying a dividend out of investor cash",
+    "question": "We raised £800,000 in September and have plenty of cash, but the business has made a loss every year so far. Can I pay myself a £30,000 dividend instead of salary this year? It is far more tax efficient.",
+    "reply": "No, and it is worth understanding why. A dividend can only be paid out of profits: a company must not pay out more in dividends than its available profits from the current and previous financial years. Cash in the bank is not the test. Money raised from investors is capital, not profit, and with a loss every year so far the company has no profits to distribute. Until it has, the options are salary through payroll or, with care, a director's loan, which has its own tax cost. When you do get to the point of paying dividends, each one needs a directors' meeting to declare it, minutes of that meeting and a dividend voucher.",
+    "sources": ["GOV-TAKING-MONEY-OUT"],
+    "guide": { "title": "How and when to issue dividends", "url": "https://start.novabook.com/how-and-when-to-issue-dividends" },
+    "seeds": [
+      { "id": "s1", "type": "wrong-condition", "find": "No, and it is worth understanding why. A dividend can only be paid out of profits: a company must not pay out more in dividends than its available profits from the current and previous financial years. Cash in the bank is not the test. Money raised from investors is capital, not profit, and with a loss every year so far the company has no profits to distribute. Until it has, the options are salary through payroll or, with care, a director's loan, which has its own tax cost. When you do get to the point of paying dividends, each one", "replace": "Yes. The company has the cash to cover it, and a dividend is taxed more lightly than salary, so it is the efficient choice. To do it properly, each one", "note": "A dividend can only be paid out of available profits. Investor cash is capital, and a company with accumulated losses has nothing to distribute. There are no figures in the wrong reply at all." }
+    ]
+  },
+  {
+    "id": "div-02",
+    "topic": "dividends-expenses",
+    "title": "Dividend tax rates this year",
+    "question": "I took £40,000 in dividends this tax year on top of my salary. What tax will I pay on the dividends?",
+    "reply": "For this tax year, 6 April 2026 to 5 April 2027, the first £500 of dividends is covered by the dividend allowance. Above that, dividends are taxed at 10.75% in the basic rate band, 35.75% in the higher rate band and 39.35% in the additional rate band; the basic and higher rates both went up this year. Which bands your £40,000 falls into depends on your total income including the salary, so let me run the full calculation before you set money aside. The company does not deduct this tax. It goes on your Self Assessment return.",
+    "sources": ["GOV-DIVIDEND-TAX"],
+    "guide": { "title": "Director salary and dividend tax calculator", "url": "https://start.novabook.com/director-salary-and-dividend-tax-calculator" },
+    "seeds": [
+      { "id": "s1", "type": "stale-figure", "find": "dividends are taxed at 10.75% in the basic rate band, 35.75% in the higher rate band and 39.35% in the additional rate band; the basic and higher rates both went up this year.", "replace": "dividends are taxed at 8.75% in the basic rate band, 33.75% in the higher rate band and 39.35% in the additional rate band.", "note": "8.75% and 33.75% were the rates until 5 April 2026. They are 10.75% and 35.75% from 6 April 2026." },
+      { "id": "s2", "type": "stale-figure", "find": "the first £500 of dividends is covered", "replace": "the first £1,000 of dividends is covered", "note": "£1,000 was the dividend allowance for 2023 to 2024. It has been £500 since 6 April 2024." }
+    ]
+  }
+]

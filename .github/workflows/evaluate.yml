@@ -1,0 +1,32 @@
+name: Evaluate the model
+
+# Runs the model over the whole test set through a deployment that holds the
+# key, and commits the recorded run. Start it by hand from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      via:
+        description: Deployment to read through, for example https://show-your-working.vercel.app
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run eval -- --via "${{ inputs.via }}"
+      - name: Commit the recorded run
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/model-run.json
+          git commit -m "Record a model reading of the test set" || echo "Nothing to commit"
+          git push

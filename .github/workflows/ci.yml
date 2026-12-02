@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Tests run on the invented fixture corpus, so they do not depend on GOV.UK being up.
+      - run: CORPUS_OFFLINE=1 node scripts/ingest.mjs
+      - run: npm run typecheck
+      - run: npm test
+      # The build reads the real sources. A source that has moved or been withdrawn shows up in this log.
+      - run: npm run build

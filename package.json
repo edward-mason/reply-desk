@@ -1,0 +1,38 @@
+{
+  "name": "show-your-working",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A pre-send check for accountants' replies: every figure traced to an HMRC source, or flagged for a colleague.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "ingest": "node scripts/ingest.mjs",
+    "predev": "node scripts/ingest.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/ingest.mjs",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "eval": "tsx scripts/eval.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/literata": "5.3.0",
+    "@fontsource-variable/schibsted-grotesk": "5.3.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/jest": "30.0.0",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "jest": "30.5.2",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "mode": "fixture",
+  "sources": [
+    {
+      "id": "GOV-VAT-REGISTER", "kind": "govuk-guidance", "topic": "vat", "path": "/register-for-vat",
+      "use": "When a business must register for VAT, the deadline to register and the date registration takes effect",
+      "url": "https://www.gov.uk/register-for-vat", "title": "Fixture: when to register for VAT", "updated": "2024-10-10T00:00:00.000Z",
+      "text": "Test fixture written for this project. It is not GOV.UK text.\nYou must register for VAT if your taxable turnover for the last 12 months goes over £90,000.\nYou must also register if you expect your taxable turnover to go over £90,000 in the next 30 days.\nYou must register within 30 days of the end of the month in which you went over the threshold.",
+      "hash": "fixture-vat", "ok": true
+    },
+    {
+      "id": "EIM01476", "kind": "hmrc-manual", "topic": "payroll", "path": "/hmrc-internal-manuals/employment-income-manual/eim01476",
+      "use": "Tax-free payments towards the household costs of working from home",
+      "url": "https://www.gov.uk/hmrc-internal-manuals/employment-income-manual/eim01476", "title": "Fixture: household expenses of working at home", "updated": "2026-11-24T00:00:00.000Z",
+      "text": "Test fixture written for this project. It is not HMRC text.\nAn employer can pay £6 per week, or £26 per month for monthly paid employees, towards the additional household expenses of an employee who works at home, from 6 April 2020.\nFor earlier tax years the amounts were £4 per week or £18 per month.",
+      "hash": "fixture-home", "ok": true
+    },
+    {
+      "id": "GOV-P11D-DEADLINES", "kind": "govuk-guidance", "topic": "payroll", "path": "/employer-reporting-expenses-benefits", "part": "deadlines",
+      "use": "Deadlines for P11D, P11D(b) and Class 1A National Insurance, and late filing penalties",
+      "url": "https://www.gov.uk/employer-reporting-expenses-benefits/deadlines", "title": "Fixture: deadlines for reporting expenses and benefits", "updated": "2025-01-10T00:00:00.000Z",
+      "text": "Test fixture written for this project. It is not GOV.UK text.\nReport expenses and benefits on form P11D by 6 July.\nPay Class 1A National Insurance electronically by 22 July.\nPay tax and Class 1B National Insurance under a PAYE Settlement Agreement electronically by 22 October.",
+      "hash": "fixture-p11d", "ok": true
+    },
+    {
+      "id": "CTM61505", "kind": "hmrc-manual", "topic": "dividends-expenses", "path": "/hmrc-internal-manuals/company-taxation-manual/ctm61505",
+      "use": "Section 455 tax on loans to participators, including the rate for each period",
+      "url": "https://www.gov.uk/hmrc-internal-manuals/company-taxation-manual/ctm61505", "title": "Fixture: loans to participators", "updated": "2026-08-24T00:00:00.000Z",
+      "text": "Test fixture written for this project. It is not HMRC text.\nThe rate of section 455 tax on a loan to a participator is 33.75% for loans made from 6 April 2022.\nThe rate is 35.75% for loans made from 6 April 2026.",
+      "hash": "fixture-s455", "ok": true
+    },
+    {
+      "id": "GOV-BROKEN", "kind": "govuk-guidance", "topic": "vat", "path": "/a-page-that-failed",
+      "use": "A source that failed to ingest, to prove failures are handled",
+      "url": "https://www.gov.uk/a-page-that-failed", "title": "GOV-BROKEN", "updated": null, "text": "", "hash": "", "ok": false, "error": "HTTP 404"
+    }
+  ]
+}

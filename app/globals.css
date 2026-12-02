@@ -1,0 +1,737 @@
+/*
+ * Show Your Working
+ *
+ * The page is a marked script: the reply under test sits on ruled paper with a
+ * margin line, each figure is underlined in the marker's colour, and the
+ * working sits in the margin beside it. Everything else stays quiet.
+ */
+
+:root {
+  --paper: #fafbfc;
+  --sheet: #ffffff;
+  --ink: #14213d;
+  --ink-soft: #4a5673;
+  --rule: #d5dce6;
+  --rule-faint: #e9edf3;
+  --margin: #e4a3a0;
+  --pen: #1e3a8a;
+
+  --tick: #1f7a4d;
+  --tick-wash: #e3f3ea;
+  --amber: #a15200;
+  --amber-wash: #fff1d9;
+  --cross: #b3261e;
+  --cross-wash: #fde9e7;
+  --theirs: #5b6478;
+  --theirs-wash: #eef0f4;
+
+  --serif: 'Literata Variable', Georgia, 'Times New Roman', serif;
+  --sans: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5625rem;
+  --step-3: 2.1rem;
+  --measure: 68ch;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  font-variant-numeric: lining-nums;
+}
+
+a {
+  color: var(--pen);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.06em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.12em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pen);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 2.9rem);
+  max-width: 22ch;
+}
+
+h2 {
+  font-size: var(--step-2);
+  margin-top: 3.2rem;
+}
+
+h3 {
+  font-size: var(--step-1);
+  margin-top: 2rem;
+}
+
+p,
+ul,
+ol,
+dl,
+table,
+blockquote {
+  margin: 0.9rem 0 0;
+}
+
+p,
+li {
+  max-width: var(--measure);
+}
+
+.lede {
+  font-family: var(--serif);
+  font-size: var(--step-1);
+  line-height: 1.5;
+  max-width: 56ch;
+  margin-top: 1.2rem;
+}
+
+.quiet {
+  color: var(--ink-soft);
+}
+
+.small {
+  font-size: var(--step--1);
+}
+
+/* Frame */
+
+.wrap {
+  width: min(100% - 2.5rem, 70rem);
+  margin-inline: auto;
+}
+
+.masthead {
+  border-bottom: 1px solid var(--rule);
+  background: var(--sheet);
+}
+
+.masthead .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 2rem;
+  padding-block: 0.95rem;
+}
+
+.wordmark {
+  font-family: var(--serif);
+  font-weight: 650;
+  font-size: var(--step-1);
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.wordmark span {
+  border-bottom: 3px solid var(--tick);
+}
+
+.masthead nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.4rem;
+}
+
+.masthead nav a {
+  color: var(--ink);
+  text-decoration: none;
+  padding-block: 0.15rem;
+  border-bottom: 2px solid transparent;
+}
+
+.masthead nav a:hover {
+  border-bottom-color: var(--ink);
+}
+
+.notice {
+  background: var(--amber-wash);
+  border-bottom: 1px solid #f0d49a;
+  font-size: var(--step--1);
+}
+
+.notice .wrap {
+  padding-block: 0.5rem;
+}
+
+main {
+  padding-block: 3rem 5rem;
+}
+
+.colophon {
+  border-top: 1px solid var(--rule);
+  background: var(--sheet);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+.colophon .wrap {
+  padding-block: 1.6rem 2.4rem;
+}
+
+.colophon p {
+  max-width: 80ch;
+  margin-top: 0.5rem;
+}
+
+/* The marked script */
+
+.script {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 0 2.2rem;
+  margin-top: 1.6rem;
+  align-items: start;
+}
+
+@media (max-width: 56rem) {
+  .script {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sheet {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-left: 0;
+  position: relative;
+  padding: 1.4rem 1.5rem 1.6rem 3.4rem;
+  box-shadow: 0 1px 0 var(--rule-faint), 0 14px 30px -24px rgba(20, 33, 61, 0.35);
+}
+
+/* The margin line of an exercise book. */
+.sheet::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 2.3rem;
+  border-left: 2px solid var(--margin);
+}
+
+.sheet::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  border-left: 1px solid var(--rule);
+}
+
+.sheet .from {
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.sheet .question {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--ink-soft);
+  margin-top: 0.3rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--rule-faint);
+}
+
+.sheet .reply {
+  font-family: var(--serif);
+  font-size: 1.06rem;
+  line-height: 1.75;
+  margin-top: 0.4rem;
+  white-space: pre-wrap;
+}
+
+.fig {
+  background: none;
+  color: inherit;
+  padding: 0 0.1em;
+  border-bottom: 2px solid;
+  font-weight: 600;
+}
+
+.fig sup {
+  font-family: var(--sans);
+  font-size: 0.62em;
+  font-weight: 700;
+  margin-left: 0.15em;
+  line-height: 0;
+}
+
+.fig--traced {
+  border-color: var(--tick);
+  background: var(--tick-wash);
+}
+
+.fig--superseded {
+  border-color: var(--amber);
+  background: var(--amber-wash);
+}
+
+.fig--not-found {
+  border-color: var(--cross);
+  background: var(--cross-wash);
+  border-bottom-style: double;
+  border-bottom-width: 4px;
+}
+
+.fig--from-question {
+  border-color: var(--theirs);
+  border-bottom-style: dotted;
+  font-weight: 400;
+}
+
+/* Text that was changed on purpose to plant an error. */
+.planted {
+  background-color: #e9eefb;
+  text-decoration: underline dashed var(--pen) 2px;
+  text-underline-offset: 0.42em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+mark.planted {
+  background-color: inherit;
+}
+
+mark.fig--superseded.planted {
+  background-color: var(--amber-wash);
+}
+
+mark.fig--not-found.planted {
+  background-color: var(--cross-wash);
+}
+
+mark.fig--traced.planted {
+  background-color: var(--tick-wash);
+}
+
+.gap {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  font-style: normal;
+  color: var(--pen);
+  border: 2px dashed var(--pen);
+  padding: 0 0.45em;
+  margin-inline: 0.3em;
+}
+
+/* The working, in the margin */
+
+.working {
+  padding-top: 0.2rem;
+}
+
+@media (max-width: 56rem) {
+  .working {
+    margin-top: 1.6rem;
+  }
+}
+
+.verdict {
+  font-family: var(--serif);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.3;
+  padding-left: 0.9rem;
+  border-left: 5px solid var(--ink-soft);
+  margin: 0;
+  max-width: 34ch;
+}
+
+.verdict--traced {
+  border-color: var(--tick);
+}
+
+.verdict--attention {
+  border-color: var(--amber);
+}
+
+.verdict--colleague {
+  border-color: var(--cross);
+}
+
+.notes {
+  list-style: none;
+  padding: 0;
+  margin: 1.3rem 0 0;
+}
+
+.notes li {
+  display: grid;
+  grid-template-columns: 1.7rem minmax(0, 1fr);
+  gap: 0 0.5rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--rule);
+  max-width: none;
+}
+
+.notes .n {
+  font-weight: 700;
+  font-size: var(--step--1);
+  padding-top: 0.1rem;
+}
+
+.notes p {
+  margin: 0;
+}
+
+.notes .evidence {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  margin-top: 0.3rem;
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--rule);
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 650;
+  padding: 0.05rem 0.45rem;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.tag--traced,
+.tag--caught,
+.tag--clean,
+.tag--supported {
+  background: var(--tick-wash);
+  color: #135c38;
+}
+
+.tag--superseded {
+  background: var(--amber-wash);
+  color: var(--amber);
+}
+
+.tag--not-found,
+.tag--missed,
+.tag--false-alarm,
+.tag--contradicted {
+  background: var(--cross-wash);
+  color: var(--cross);
+}
+
+.tag--from-question,
+.tag--not-run,
+.tag--not-in-sources {
+  background: var(--theirs-wash);
+  color: var(--theirs);
+}
+
+.aside {
+  margin-top: 1.4rem;
+  padding: 0.9rem 1rem;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--pen);
+}
+
+.aside > :first-child {
+  margin-top: 0;
+}
+
+.aside--warn {
+  border-left-color: var(--amber);
+}
+
+/* Forms */
+
+form.check {
+  margin-top: 1.4rem;
+  display: grid;
+  gap: 1.1rem;
+  max-width: 46rem;
+}
+
+label {
+  display: block;
+  font-weight: 650;
+}
+
+label .hint {
+  display: block;
+  font-weight: 400;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+
+textarea,
+select {
+  width: 100%;
+  margin-top: 0.4rem;
+  font: inherit;
+  color: inherit;
+  background: var(--sheet);
+  border: 1.5px solid #9aa6bb;
+  border-radius: 3px;
+  padding: 0.65rem 0.75rem;
+}
+
+textarea {
+  font-family: var(--serif);
+  line-height: 1.6;
+  resize: vertical;
+}
+
+button,
+.button {
+  font: inherit;
+  font-weight: 650;
+  color: #fff;
+  background: var(--pen);
+  border: 0;
+  border-radius: 3px;
+  padding: 0.65rem 1.15rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+button:hover,
+.button:hover {
+  background: #172f70;
+}
+
+button[disabled] {
+  background: #8b96ad;
+  cursor: progress;
+}
+
+button.plain {
+  color: var(--pen);
+  background: none;
+  border: 1.5px solid var(--pen);
+}
+
+button.plain:hover {
+  background: #eef2fb;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+}
+
+.error {
+  color: var(--cross);
+  font-weight: 600;
+}
+
+/* Tables */
+
+.table-scroll {
+  overflow-x: auto;
+  margin-top: 1.1rem;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+caption {
+  text-align: left;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  padding-bottom: 0.5rem;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 1rem 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+thead th {
+  font-weight: 650;
+  border-bottom: 2px solid var(--ink);
+  white-space: nowrap;
+}
+
+td.num,
+th.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+tr.total td,
+tr.total th {
+  font-weight: 650;
+  border-top: 2px solid var(--ink);
+}
+
+.bar {
+  display: inline-block;
+  height: 0.6rem;
+  background: var(--tick);
+  vertical-align: baseline;
+  margin-right: 0.5rem;
+  min-width: 2px;
+}
+
+.bar-track {
+  display: inline-block;
+  width: 7rem;
+  height: 0.6rem;
+  background: var(--rule-faint);
+  margin-right: 0.6rem;
+  vertical-align: baseline;
+}
+
+.bar-track .bar {
+  display: block;
+  margin: 0;
+}
+
+/* Lists of cases and sources */
+
+.group {
+  margin-top: 2.4rem;
+}
+
+.case {
+  border-top: 1px solid var(--rule);
+  padding-block: 0.9rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 0.4rem 2rem;
+}
+
+@media (max-width: 48rem) {
+  .case {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.case h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.case ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.case li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.6rem;
+  align-items: baseline;
+  padding-block: 0.18rem;
+}
+
+.crumbs {
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+  margin: 0 0 0.8rem;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem 2rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 48rem) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pair blockquote {
+  margin: 0.3rem 0 0;
+  font-family: var(--serif);
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--rule);
+}
+
+.source-text {
+  font-family: var(--serif);
+  line-height: 1.7;
+  max-width: 72ch;
+  white-space: pre-wrap;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  padding: 1.2rem 1.4rem;
+  margin-top: 1.2rem;
+}
+
+dl.facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.35rem 1.4rem;
+}
+
+dl.facts dt {
+  color: var(--ink-soft);
+}
+
+dl.facts dd {
+  margin: 0;
+}
+
+ol.steps {
+  padding-left: 1.3rem;
+}
+
+ol.steps li {
+  margin-top: 0.7rem;
+  padding-left: 0.3rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .working {
+    animation: settle 240ms ease-out both;
+  }
+  @keyframes settle {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}

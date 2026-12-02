@@ -1,0 +1,26 @@
+name: Have the sources changed?
+
+# Every Monday, asks the live site to re-read its sources from GOV.UK. If any
+# page has changed since the site was built, this job fails, and GitHub emails
+# the repository owner. That email is the prompt to read the changed page and
+# rebuild.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    if: ${{ vars.PRODUCTION_URL != '' }}
+    steps:
+      - name: Ask the site to re-read every source
+        run: |
+          curl --fail --silent --show-error "${{ vars.PRODUCTION_URL }}/api/drift" -o drift.json
+          cat drift.json
+          node -e "
+            const d = require('./drift.json');
+            const n = d.changed.length + d.unreachable.length;
+            if (n) { console.error(n + ' source(s) changed or could not be read since the build.'); process.exit(1); }
+            console.log('All ' + d.read + ' sources still match the build.');
+          "
