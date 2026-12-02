@@ -210,6 +210,8 @@ The limit in `lib/ratelimit.ts` slows one visitor down. It is held in memory, so
 - [ ] /sources shows no source as "Not read".
 - [ ] /results shows no flags on reference replies that you cannot explain.
 - [ ] `npm test` passes.
+- [ ] `/api/scorecard` shows `falseAlarms` empty, or every entry in it is one you have read and can explain.
+- [ ] Compare `seeded.figure` in `/api/scorecard` with the last row of the History table. A fall you did not expect means a source changed under a reference reply.
 
 ## Troubleshooting
 
@@ -239,3 +241,5 @@ Every deployment is a commit. To undo a change, redeploy the previous deployment
 | Date | Run by | Notes |
 | --- | --- | --- |
 | 2 December 2026 | Edward Mason, with Claude | First build. Found GOV.UK's directors' loans guide showing 33.75% where CTM61505 shows 35.75% for loans from 6 April 2026. Added a caveat to the source and an entry to the watch list. |
+| 2 December 2026 | Edward Mason, with Claude | First build on real sources: 38 of 63 planted errors caught, 1 of 30 reference replies flagged. The flag was a fault in how tables were read. Fixed; see `docs/design.md`. |
+| 2 December 2026 | Edward Mason, with Claude | Third build: 37 of 63 caught, 0 of 30 reference replies flagged. Subject rule trialled and left off because it flagged one right reply. |

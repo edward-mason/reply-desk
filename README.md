@@ -89,6 +89,15 @@ The questions are invented, modelled on the subjects Novabook's public guides co
 
 The figure check is deterministic, so its score is worked out at build time from the sources that build read. Nothing on the results page is typed in.
 
+The same numbers are served as data, so one build can be compared with the next without reading a page:
+
+```bash
+curl https://your-deployment.vercel.app/api/scorecard        # the results page
+curl https://your-deployment.vercel.app/api/cases/ct-03-s1   # one test reply and what the check made of it
+```
+
+On 2 December 2026, on the 49 sources read that day, the figure check alone caught 37 of the 63 planted errors and flagged none of the 30 reference replies. `docs/design.md` says what changed between the first live build and that one, and which rule was tried and left off.
+
 The model's score comes from a recorded run:
 
 ```bash

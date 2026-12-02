@@ -49,6 +49,16 @@ For each planted error: did a flag land on the planted text? For each reference 
 
 The number to watch is not the catch rate. It is the count of planted errors that pass with every figure marked "found in source", because that is false assurance.
 
+### What the first three live builds changed
+
+The first build that read the real sources caught 38 of the 63 planted errors and raised a flag on one of the 30 reference replies. I made three changes after reading that result. The test set is small and I have now adjusted the check against it, so the figures below describe these 30 questions and predict nothing about anyone else's.
+
+1. **A fault in reading tables.** The one false flag was on the reply about late filing penalties. GOV.UK lays out its tables with a line break between cells, and the converter treated a line break in the HTML source as a line break in the text. Each cell landed on its own line, so "£375" sat alone with nothing to say what it measured. The converter now writes one line per row with every cell under its column heading. Result: 37 of 63, and no flag on any reference reply. The count fell by one because the earlier build had caught one planted error for the wrong reason. It flagged the whole sentence, planted figure included, only because it could not read the table.
+2. **A figure's own unit is not evidence.** A VAT reply's "twelve months" was found on the R&D notification page, which also counts in months. The words inside the figure no longer count towards "about the same thing". I decided beforehand to keep this only if no reference reply gained a flag. None did. It also caught nothing new: 37 of 63 again. It stays because it is the right rule, not because it moved the score.
+3. **A subject rule, tried and left off.** A £100 accounts penalty was found on the page about late P11Ds. A rule that flags a figure found only under a different subject would stop that. The test, again set first, was that it flag no reference reply. In the trial it caught one more planted error and flagged one reply that was right. It is off. The results page reports on every build what it would do, so the decision can be revisited when the test set is larger.
+
+The lesson I would carry into the job: the first fault a real run found was in plumbing, not in judgement, and a rule that catches more is not automatically a rule worth having.
+
 ## The process, before and after
 
 What the process looks like today is inferred from public material, not observed.
