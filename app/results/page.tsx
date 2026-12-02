@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { superseded } from '@/lib/corpus';
-import { modelRun, outcomes, scorecard, type Tally } from '@/lib/evaluate';
+import { MISS_LABEL, modelRun, outcomes, scorecard, type MissKind, type Tally } from '@/lib/evaluate';
 import { formatDate } from '@/lib/format';
 import { SEED_LABEL } from '@/lib/types';
 
@@ -47,6 +47,8 @@ export default function Results() {
   const stillMissed = missed.filter((o) => o.model !== 'caught');
   const alarms = all.filter((o) => !o.variant.seed && o.figure === 'false-alarm');
   const changedThisYear = superseded.filter((s) => s.since.includes('2026')).length;
+  const kinds: MissKind[] = ['no-figure', 'wrong-thing', 'client-figure'];
+  const byKind = kinds.map((kind) => ({ kind, n: missed.filter((o) => o.miss === kind).length })).filter((k) => k.n > 0);
 
   return (
     <>
@@ -104,9 +106,19 @@ export default function Results() {
 
       <h2>Where the figure check is blind</h2>
       <p>
-        It missed {missed.length} planted errors. They fall into three groups, and each group says something about what a number can and cannot
-        prove.
+        It missed {missed.length} planted errors, and there are only so many ways for that to happen. Each one says something about what a
+        number can and cannot prove.
       </p>
+      <dl className="facts">
+        {byKind.map((k) => (
+          <div key={k.kind} style={{ display: 'contents' }}>
+            <dt>{MISS_LABEL[k.kind]}</dt>
+            <dd>
+              {k.n} of {missed.length}
+            </dd>
+          </div>
+        ))}
+      </dl>
       <div className="table-scroll">
         <table>
           <thead>

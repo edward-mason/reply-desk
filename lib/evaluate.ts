@@ -20,6 +20,19 @@ export const modelRun: ModelRun | null = (rawRun as unknown as { run: ModelRun |
 
 export type Verdict = 'caught' | 'missed' | 'clean' | 'false-alarm';
 
+/**
+ * Why the figure check let a planted error through. There are only three ways:
+ * the changed text holds no figure, the figure is real but belongs to something
+ * else, or the figure is one the client put in their question.
+ */
+export type MissKind = 'no-figure' | 'wrong-thing' | 'client-figure';
+
+export const MISS_LABEL: Record<MissKind, string> = {
+  'no-figure': 'No figure in the changed text',
+  'wrong-thing': 'A real figure on the wrong thing',
+  'client-figure': "A figure from the client's question",
+};
+
 export interface Outcome {
   variant: Variant;
   /** Figure check plus the recorded model reading, if there is one. */
@@ -29,6 +42,8 @@ export interface Outcome {
   figure: Verdict;
   /** Why the figure check missed, or what it flagged on a reference reply. */
   why: string;
+  /** Set only when the figure check missed a planted error. */
+  miss?: MissKind;
   model: Verdict | 'not-run';
   /** Did retrieval surface at least one source the case was written from? */
   retrieved: boolean;
@@ -85,12 +100,18 @@ function assess(variant: Variant): Outcome {
   if (inSpan.some((f) => f.status === 'superseded' || f.status === 'not-found')) return { ...base, figure: 'caught', why: '' };
 
   const traced = inSpan.find((f) => f.status === 'traced');
-  const why = !inSpan.length
-    ? 'There is no figure in the changed text, so the figure check has nothing to trace.'
-    : traced
-      ? `${traced.figure.raw} appears in ${traced.sourceId}, in a sentence that shares words with the reply. The number is real; it is attached to the wrong thing.`
-      : `${inSpan[0].figure.raw} is a number the client supplied, so it was not treated as a rule.`;
-  return { ...base, figure: 'missed', why };
+  if (!inSpan.length) {
+    return { ...base, figure: 'missed', miss: 'no-figure', why: 'There is no figure in the changed text, so the figure check has nothing to trace.' };
+  }
+  if (traced) {
+    return {
+      ...base,
+      figure: 'missed',
+      miss: 'wrong-thing',
+      why: `${traced.figure.raw} appears in ${traced.sourceId}, in a sentence that shares words with the reply. The number is real; it is attached to the wrong thing.`,
+    };
+  }
+  return { ...base, figure: 'missed', miss: 'client-figure', why: `${inSpan[0].figure.raw} is a number the client supplied, so it was not treated as a rule.` };
 }
 
 let cached: Outcome[] | null = null;
