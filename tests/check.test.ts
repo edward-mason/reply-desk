@@ -1,3 +1,4 @@
+import { variants } from '../lib/cases';
 import { checkFigures, citedIds } from '../lib/check';
 
 const QUESTION = 'Our turnover is rising. When do we have to register for VAT?';
@@ -59,6 +60,23 @@ describe('the figure check, on the invented fixture corpus', () => {
   test('a source that failed to ingest is never used', () => {
     const { hits } = checkFigures(QUESTION, 'A page that failed.');
     expect(hits.map((h) => h.sourceId)).not.toContain('GOV-BROKEN');
+  });
+});
+
+describe('the subject rule', () => {
+  test('whatever it flags when on is found with a note when off, and nothing else differs', () => {
+    for (const v of variants()) {
+      const off = checkFigures(v.question, v.reply).figures;
+      const on = checkFigures(v.question, v.reply, { subjectRule: true }).figures;
+      off.forEach((f, i) => {
+        if (f.status === 'traced' && f.note) {
+          expect(on[i].status).toBe('not-found');
+          expect(on[i].sourceId).toBe(f.sourceId);
+        } else {
+          expect(on[i].status).toBe(f.status);
+        }
+      });
+    }
   });
 });
 

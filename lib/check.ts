@@ -52,8 +52,9 @@ export function onWatchList(figure: Figure, question: string): Superseded | unde
 /** Where a reply's figures may be looked for, and which subjects the reply is about. */
 interface Scope {
   candidates: string[];
-  /** Null when the subject rule is off. */
-  subjects: Set<Topic> | null;
+  subjects: Set<Topic>;
+  /** True when the subject rule is on: a match under another subject is then a flag, not a note. */
+  enforce: boolean;
 }
 
 function trace(figure: Figure, question: string, scope: Scope): FigureFinding {
@@ -70,7 +71,7 @@ function trace(figure: Figure, question: string, scope: Scope): FigureFinding {
 
   for (const sourceId of scope.candidates) {
     const topic = getSource(sourceId)?.topic;
-    const onSubject = !scope.subjects || (topic !== undefined && scope.subjects.has(topic));
+    const onSubject = topic !== undefined && scope.subjects.has(topic);
     const sents = sourceSentences(sourceId);
     for (let i = 0; i < sents.length; i += 1) {
       if (!sents[i].figures.has(figure.norm)) continue;
@@ -89,14 +90,13 @@ function trace(figure: Figure, question: string, scope: Scope): FigureFinding {
 
   if (best) return { figure, status: 'traced', sourceId: best.sourceId, evidence: best.evidence };
   if (offSubject) {
-    const topic = getSource(offSubject.sourceId)!.topic;
-    return {
-      figure,
-      status: 'not-found',
-      sourceId: offSubject.sourceId,
-      evidence: offSubject.evidence,
-      note: `The only match is in ${offSubject.sourceId}, which is about ${TOPIC_LABEL[topic].toLowerCase()}. That is not what this reply is about, so check it is the same rule.`,
-    };
+    const where = `${offSubject.sourceId}, which is filed under ${TOPIC_LABEL[getSource(offSubject.sourceId)!.topic]}`;
+    const found = { figure, sourceId: offSubject.sourceId, evidence: offSubject.evidence };
+    if (scope.enforce) {
+      return { ...found, status: 'not-found', note: `The only match is in ${where}. That is not what this reply is about, so check it is the same rule.` };
+    }
+    // With the rule off the figure still counts as found, and the reader is told where.
+    return { ...found, status: 'traced', note: `Found only in ${where}. That is not what this reply looks to be about, so check it is the same rule.` };
   }
   return {
     figure,
@@ -115,13 +115,15 @@ export interface FigureCheck {
 
 /**
  * The subject rule. A reply is taken to be about the subjects of its three best-matching
- * passages, plus the subject of any paragraph it cites. A figure found only under some
- * other subject is flagged: a late-filing penalty for a P11D is not a late-filing penalty
- * for accounts, even though both pages say "penalty", "late" and "month".
+ * passages, plus the subject of any paragraph it cites. A match under one of those subjects
+ * is always preferred. A figure found only under some other subject is a different matter:
+ * a late-filing penalty for a P11D is not a late-filing penalty for accounts, even though
+ * both pages say "penalty", "late" and "month".
  *
- * It is off. On the first trial it caught one more planted error and flagged one reply
- * that was right, and the test for switching it on, set beforehand, was that it flag none.
- * The results page reports what it would do on every build.
+ * As a flag, the rule is off. On its first trial it caught one more planted error and
+ * flagged one reference reply, and the test for switching it on, set beforehand, was that
+ * it flag none. With the rule off, such a figure still counts as found, and a note beside
+ * it says where. The results page reports what the rule would do on every build.
  */
 const SUBJECT_PASSAGES = 3;
 export const SUBJECT_RULE_DEFAULT = false;
@@ -132,11 +134,8 @@ export function checkFigures(question: string, reply: string, options: { subject
   const known = cited.filter((c) => c.known).map((c) => c.id);
   // A paragraph the accountant names is always searched, whatever retrieval thought of it.
   const candidates = [...new Set([...known, ...hits.map((h) => h.sourceId)])];
-  const subjectRule = options.subjectRule ?? SUBJECT_RULE_DEFAULT;
-  const subjects = subjectRule
-    ? new Set([...known, ...hits.slice(0, SUBJECT_PASSAGES).map((h) => h.sourceId)].map((id) => getSource(id)!.topic))
-    : null;
-  const scope: Scope = { candidates, subjects };
+  const subjects = new Set([...known, ...hits.slice(0, SUBJECT_PASSAGES).map((h) => h.sourceId)].map((id) => getSource(id)!.topic));
+  const scope: Scope = { candidates, subjects, enforce: options.subjectRule ?? SUBJECT_RULE_DEFAULT };
   const clientFigures = figureSet(question);
 
   const figures = extractFigures(reply).map((figure): FigureFinding => {

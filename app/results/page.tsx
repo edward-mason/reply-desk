@@ -161,12 +161,12 @@ export default function Results() {
           <h2>A rule that is waiting</h2>
           <p>
             Some of those misses are figures found on a page about a different subject. A late-filing penalty for accounts was matched to the
-            page on late P11Ds, because both say &ldquo;penalty&rdquo;, &ldquo;late&rdquo; and &ldquo;month&rdquo;. A subject rule would stop
-            that: a figure found only under a subject the reply is not about gets a flag. The rule is written, and it runs on every build
-            without being switched on.
+            page on late P11Ds, because both say &ldquo;penalty&rdquo;, &ldquo;late&rdquo; and &ldquo;month&rdquo;. A subject rule would turn
+            each of those into a flag. The rule is written, and it runs on every build without being switched on. Until it is, a figure found
+            only under another subject still counts as found, and a note beside it says where.
           </p>
           <p>
-            On this build it would catch {trial.newlyCaught.length} more planted {trial.newlyCaught.length === 1 ? 'error' : 'errors'}
+            On this build the rule would catch {trial.newlyCaught.length} more planted {trial.newlyCaught.length === 1 ? 'error' : 'errors'}
             {trial.newlyMissed.length > 0 ? `, lose ${trial.newlyMissed.length} it catches now,` : ''} and put a flag on{' '}
             {trial.referenceFlags.length} of the {card.reference.total} reference replies
             {trial.referenceFlags.length > 0 && (
@@ -182,9 +182,18 @@ export default function Results() {
                 )
               </>
             )}
-            . I set the test before the first trial: the rule goes live when it flags no reference reply, and not before. One more catch is not
-            worth teaching a team that the flags are sometimes wrong.
+            . I set the test before the first trial: the rule goes live when it flags no reference reply, and not before.
           </p>
+          {trial.referenceFlags.length === 1 && trial.referenceFlags[0] === 'ct-05' && (
+            <p>
+              Then I read the one flag, and it was fair. The reply gives the Annual Investment Allowance as £1 million. GOV.UK&rsquo;s page on
+              the allowance says so too, but it calls the allowance &ldquo;AIA&rdquo; throughout and shares too few words with the reply to
+              count. The only sentence the check accepted was about Social Investment Tax Relief. So the reference reply was right, the
+              evidence shown for it was wrong, and the rule noticed. The rule stays off as a flag because that was the test, and I would
+              rather report this than move the test after seeing the result. The next change is to teach the check that &ldquo;AIA&rdquo;
+              on that page means the three words it stands for, and then to run the trial again.
+            </p>
+          )}
         </>
       )}
 

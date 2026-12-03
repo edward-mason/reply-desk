@@ -48,7 +48,10 @@ export function summarise(figures: FigureFinding[], model: ModelOutput | null): 
   if (!figures.some((f) => f.status === 'traced') && !model) {
     return { overall: 'nothing-to-check', headline: 'No rule figures in this reply, so the figure check has nothing to say about it.' };
   }
-  const caveat = uncovered ? ` ${plural(uncovered, 'statement was', 'statements were')} not covered by the sources.` : '';
+  const elsewhere = figures.filter((f) => f.status === 'traced' && f.note).length;
+  const caveat =
+    (elsewhere ? ` ${plural(elsewhere, 'of them was', 'of them were')} found only under another subject.` : '') +
+    (uncovered ? ` ${plural(uncovered, 'statement was', 'statements were')} not covered by the sources.` : '');
   return {
     overall: 'traced',
     headline: `Every figure was found in a source.${caveat} Read the sentences below before relying on that.`,

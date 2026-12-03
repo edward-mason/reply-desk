@@ -122,6 +122,7 @@ export function ResultView({ question, reply, result, planted }: ResultViewProps
                         <SourceRef id={f.sourceId} sources={result.sources} />
                       </p>
                       <p className="evidence">{truncate(f.evidence ?? '', 300)}</p>
+                      {f.note && <p className="small">{f.note}</p>}
                     </>
                   )}
                   {f.status !== 'traced' && <p className="small">{f.note}</p>}
