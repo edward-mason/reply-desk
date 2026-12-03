@@ -2,22 +2,24 @@
 
 A check for replies to clients' tax questions.
 
-An accountant writes the reply. This finds every figure in it, looks for each one in HMRC's manuals and GOV.UK guidance, and shows the sentence it found. What it cannot find, it hands to a person. It never writes to a client.
+An accountant writes the reply. This picks out the figures in it. It looks for each one in HMRC's manuals and GOV.UK guidance and shows the sentence it found. What it cannot find, it hands to a person. It never writes to a client.
 
 This is a work sample by Edward Mason for a Chief of Staff application at Novabook. It is not a Novabook product and it is not tax advice.
 
 ## Why it works this way
 
-Novabook's clients praise one thing above all: fast, plain answers from a named accountant. The job this sample was made for is to raise clients per team member tenfold. Those two facts pull against each other, and the obvious fix, letting a model write the replies, is the thing Stephen Wilks has warned about in public. He has written that Novabook uses AI for three jobs (finding risks, getting a starting point, checking work for errors) and that no AI answer is relied on until it has been checked against the HMRC manual or a colleague.
+The Trustpilot reviews of Novabook that I read praise quick answers and name the accountant who gave them. The job this sample was made for is to raise clients per team member tenfold. Those two facts pull against each other. The obvious fix is to let a model write the replies, and as I read Stephen Wilks's posts on LinkedIn, that is what he warns against. In the same posts Novabook uses AI for three jobs (finding risks, getting a starting point, checking work for errors), and no AI answer is relied on until it has been checked against the HMRC manual or a colleague.
 
-So the tool does not answer. It checks, and it shows what it checked against.
+I could read those posts only as fragments in search results, because LinkedIn shows them to signed-in users. The design rests on that reading, and `docs/sources-audit.md` says so.
+
+So the tool checks a reply and shows what it checked against. It does not write one.
 
 | The job | What the tool does |
 | --- | --- |
 | Checking our work for errors | Traces each figure in a reply to a source sentence. Flags figures that changed recently. With the model on, reads every statement against the sources and must quote the words it relies on. |
 | Finding risks we might have missed | With the model on, lists up to three things in the sources that bear on the question and that the reply leaves out. |
 | Getting a starting point | Shows the paragraphs retrieved for the question, with the date GOV.UK last changed each one. |
-| The rule | A figure counts as checked only when the same figure sits in a source sentence about the same thing. A model verdict counts only when its quote is found, word for word, in the source it names. |
+| The rule | A figure counts as checked only when the same figure is in a source sentence about the same thing. A model verdict counts only when its quote is found, word for word, in the source it names. |
 
 ## What is in here
 
@@ -73,11 +75,11 @@ With no key, the site runs the figure check alone. That part uses no model and c
 
 1. **Find the figures.** Patterns pick out amounts, rates, time limits, calendar dates and head counts, and reduce each to a standard form.
 2. **Find the sources.** The question and reply are searched against the corpus with BM25.
-3. **Check the watch list.** A figure that changed recently, used where the change matters, is flagged with the current figure. This runs first because a client can bring a stale number with them.
+3. **Check the watch list.** A figure that changed recently, used where the change applies, is flagged with the current figure. This runs first because a client can bring a stale number with them.
 4. **Trace each figure.** The check looks for a source sentence with the same figure that shares words with the sentence in the reply.
 5. **Ask a model to read the rest**, if it is switched on. It gives a verdict on each statement, lists risks the reply left out and says whether a colleague should look.
 6. **Check the model.** Every verdict needs a quote, and the quote must be found word for word in the source the model names.
-7. **Report** one of three things: every figure found, needs a look, or ask a colleague.
+7. **Report** that every figure was found, or that the reply needs a look. With the model on, the report can also be to ask a colleague.
 
 ## The test set
 
@@ -88,6 +90,15 @@ The questions are invented, modelled on the subjects Novabook's public guides co
 ## Evaluation
 
 The figure check is deterministic, so its score is worked out at build time from the sources that build read. Nothing on the results page is typed in.
+
+The same numbers are served as data, so one build can be compared with the next without reading a page:
+
+```bash
+curl https://your-deployment.vercel.app/api/scorecard        # the results page
+curl https://your-deployment.vercel.app/api/cases/ct-03-s1   # one test reply and what the check made of it
+```
+
+On 2 December 2026, on the 49 sources read that day, the figure check alone caught 37 of the 63 planted errors and flagged none of the 30 reference replies. `docs/design.md` says what changed between the first live build and that one, and which rule was tried and left off.
 
 The model's score comes from a recorded run:
 
@@ -106,7 +117,7 @@ That writes `data/model-run.json`. The scoring rule in `lib/evaluate.ts` was fix
 
 ## How it was made
 
-Edward built this with Claude, Anthropic's AI model (Claude Fable 5.2, Max), in one sitting on 2 December 2026, from three instructions:
+Edward built this with Claude, Anthropic's AI model (Claude Fable 5.2, Max), in one session on 2 and 3 December 2026, from these instructions:
 
 1. Here is the job advert. What unsolicited work sample would be worth sending?
 2. Find a real problem by reading Novabook's site, reviews, job adverts and public filings, and look at the role as a whole.

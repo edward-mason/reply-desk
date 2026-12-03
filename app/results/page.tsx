@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { superseded } from '@/lib/corpus';
-import { MISS_LABEL, modelRun, outcomes, scorecard, type MissKind, type Tally } from '@/lib/evaluate';
+import { MISS_LABEL, modelRun, outcomes, scorecard, subjectRuleTrial, type MissKind, type Tally } from '@/lib/evaluate';
 import { formatDate } from '@/lib/format';
 import { SEED_LABEL } from '@/lib/types';
 
@@ -49,6 +49,8 @@ export default function Results() {
   const changedThisYear = superseded.filter((s) => s.since.includes('2026')).length;
   const kinds: MissKind[] = ['no-figure', 'wrong-thing', 'client-figure'];
   const byKind = kinds.map((kind) => ({ kind, n: missed.filter((o) => o.miss === kind).length })).filter((k) => k.n > 0);
+  const trial = subjectRuleTrial();
+  const titleOf = (id: string) => all.find((o) => o.variant.id === id)?.variant.title ?? id;
 
   return (
     <>
@@ -85,11 +87,12 @@ export default function Results() {
         </table>
       </div>
 
-      <h2>Flags on replies that were right</h2>
+      <h2>Flags on the reference replies</h2>
       <p>
         The figure check raised a flag on {card.reference.figureAlarms} of the {card.reference.total} reference replies.
-        {modelRun ? ` The model contradicted something in ${card.reference.modelAlarms}.` : ''} A check that cries wolf gets switched off, so this
-        number matters as much as the one above.
+        {modelRun ? ` The model contradicted something in ${card.reference.modelAlarms}.` : ''} A check that cries wolf gets switched off, so I
+        watch this number as closely as the one above. The reference replies were written from the sources and no accountant has marked them, so
+        &ldquo;no flag&rdquo; means the check agrees with my reading of the sources and nothing more.
       </p>
       {alarms.length > 0 && (
         <ul>
@@ -151,6 +154,38 @@ export default function Results() {
         <p>
           After the model reading, {stillMissed.length} planted errors still got through. Those are the ones a colleague has to catch.
         </p>
+      )}
+
+      {trial.rule === 'on' && (
+        <>
+          <h2>A rule that is waiting</h2>
+          <p>
+            Some of those misses are figures found on a page about a different subject. A late-filing penalty for accounts was matched to the
+            page on late P11Ds, because both say &ldquo;penalty&rdquo;, &ldquo;late&rdquo; and &ldquo;month&rdquo;. A subject rule would stop
+            that: a figure found only under a subject the reply is not about gets a flag. The rule is written, and it runs on every build
+            without being switched on.
+          </p>
+          <p>
+            On this build it would catch {trial.newlyCaught.length} more planted {trial.newlyCaught.length === 1 ? 'error' : 'errors'}
+            {trial.newlyMissed.length > 0 ? `, lose ${trial.newlyMissed.length} it catches now,` : ''} and put a flag on{' '}
+            {trial.referenceFlags.length} of the {card.reference.total} reference replies
+            {trial.referenceFlags.length > 0 && (
+              <>
+                {' '}
+                (
+                {trial.referenceFlags.map((id, i) => (
+                  <span key={id}>
+                    {i > 0 && ', '}
+                    <Link href={`/cases/${id}`}>{titleOf(id)}</Link>
+                  </span>
+                ))}
+                )
+              </>
+            )}
+            . I set the test before the first trial: the rule goes live when it flags no reference reply, and not before. One more catch is not
+            worth teaching a team that the flags are sometimes wrong.
+          </p>
+        </>
       )}
 
       <h2>What will break, and when</h2>

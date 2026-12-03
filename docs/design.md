@@ -2,13 +2,13 @@
 
 **Question.** Can a small tool hold a firm to the rule "no AI answer is relied on until it has been checked against the HMRC manual or a colleague", and can it be shown, with numbers, where that tool stops being enough?
 
-**Status.** Built, 2 December 2026. Edward approved the direction in conversation and asked for it to be built, so the section-by-section sign-off a design note would normally go through was skipped.
+**Status.** Built, 2 and 3 December 2026. Edward approved the direction in conversation and asked for it to be built, so the section-by-section sign-off a design note would normally go through was skipped.
 
 ## Why this, for this role
 
-The advert asks for someone who will raise clients per team member tenfold, learn the tax rules by doing the work, build things themselves with AI tools, exercise judgement on edge cases, and spot what will break. Stephen Wilks's own advice to applicants says the same in fewer words: get your hands dirty across accounting, engineering and hiring; be willing to learn the rules; be comfortable with things breaking.
+The advert asks for someone who will raise clients per team member tenfold, learn the tax rules by doing the work, build things themselves with AI tools, exercise judgement on edge cases, and spot what will break. As I read Stephen Wilks's hiring post, his advice to applicants says the same in fewer words: get your hands dirty across accounting, engineering and hiring; be willing to learn the rules; be comfortable with things breaking.
 
-Two public facts pull against each other. Clients praise Novabook for fast answers from a named accountant. The role exists to multiply the number of clients each accountant serves. Something has to give, and Stephen has said in public what must not: he does not want AI answering clients, because a confident wrong answer costs someone a lot of money and a right one cannot be explained if nobody saw the steps.
+Two public facts pull against each other. The Trustpilot reviews I read praise Novabook for quick answers from a named accountant. The role exists to multiply the number of clients each team member serves. Something has to give. As I read Stephen's posts, he has said what must not: he does not want AI writing answers to clients, because a right answer cannot be explained if nobody saw the steps behind it. I read those posts as fragments in search results, and `docs/sources-audit.md` says what rests on them.
 
 That leaves checking. A reply written by a person and checked in seconds against the manual keeps the speed and the name on the reply.
 
@@ -21,7 +21,7 @@ Scored 1 to 5. "Fit" is fit to the role as advertised. "Evidence" is how much of
 | Draft replies to client questions | 3 | 4 | 3 | The first idea. Dropped after reading Stephen's posts: it is the thing he warns against. |
 | **Check replies an accountant has written** | 5 | 4 | 5 | Maps onto his three jobs and one rule. Errors can be planted and counted. |
 | Chase clients for missing transaction answers | 3 | 2 | 2 | Novabook's product already asks these questions inside the transaction. |
-| Companies House deadline monitor | 3 | 3 | 4 | Useful and dull. Shows no judgement and no tax learning. |
+| Companies House deadline monitor | 3 | 3 | 4 | Dull. Shows no judgement and no tax learning. |
 | Tracker for switching from a previous accountant | 4 | 3 | 1 | A real bottleneck, but it cannot be tested from outside. |
 | Capacity model or process redesign | 1 | 1 | 1 | The advert says it does not want strategy. |
 
@@ -29,7 +29,7 @@ Scored 1 to 5. "Fit" is fit to the role as advertised. "Evidence" is how much of
 
 Two layers, because they fail differently.
 
-**The figure check** uses no model. It picks out every amount, rate, time limit, date and head count in the reply and looks for a source sentence that carries the same figure and shares words with the reply's sentence. A hand-kept watch list catches figures that changed recently. It is cheap, instant and explainable, and it is blind to a real number attached to the wrong condition.
+**The figure check** uses no model. It picks out every amount, rate, time limit, date and head count in the reply and looks for a source sentence that carries the same figure and shares words with the reply's sentence. A hand-kept watch list catches figures that changed recently. It costs nothing to run, and an accountant can see why it said what it said. It is blind to a real number attached to the wrong condition.
 
 **The model reading** is given the question, the reply and the retrieved passages. It must give a verdict on each statement with a quote copied from the source. The quote is then searched for in the source text. A verdict without a findable quote is shown as not relied on. This is the rule applied to the model itself.
 
@@ -47,7 +47,17 @@ No client data is used anywhere.
 
 For each planted error: did a flag land on the planted text? For each reference reply: was a flag raised that should not have been? The figure check's score is computed at build time. The model's score comes from one recorded run, scored by a rule written before the run.
 
-The number to watch is not the catch rate. It is the count of planted errors that pass with every figure marked "found in source", because that is false assurance.
+Watch the count of planted errors that pass with every figure marked "found in source". Each one is false assurance, and the catch rate hides it.
+
+### What the first three live builds changed
+
+The first build that read the real sources caught 38 of the 63 planted errors and raised a flag on one of the 30 reference replies. I made three changes after reading that result. The test set is small and I have now adjusted the check against it, so the figures below describe these 30 questions and predict nothing about anyone else's.
+
+1. **A fault in reading tables.** The one false flag was on the reply about late filing penalties. GOV.UK lays out its tables with a line break between cells, and the converter treated a line break in the HTML source as a line break in the text. Each cell landed on its own line, so "£375" sat alone with nothing to say what it measured. The converter now writes one line per row with every cell under its column heading. Result: 37 of 63, and no flag on any reference reply. The count fell by one because the earlier build had caught one planted error for the wrong reason. It flagged the whole sentence, planted figure included, only because it could not read the table.
+2. **A figure's own unit is not evidence.** A VAT reply's "twelve months" was found on the R&D notification page, which also counts in months. The words inside the figure no longer count towards "about the same thing". I decided beforehand to keep this only if no reference reply gained a flag. None did. It also caught nothing new: 37 of 63 again. It stays because the rule is right. It did not move the score.
+3. **A subject rule, tried and left off.** A £100 accounts penalty was found on the page about late P11Ds. A rule that flags a figure found only under a different subject would stop that. The test, again set first, was that it flag no reference reply. In the trial it caught one more planted error and flagged one reply that was right. It is off. The results page reports on every build what it would do, so the decision can be revisited when the test set is larger.
+
+The first fault a real run found was in the plumbing, and the rule that would have caught more was the one to leave off.
 
 ## The process, before and after
 

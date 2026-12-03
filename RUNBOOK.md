@@ -5,7 +5,7 @@
 
 ## Purpose
 
-The tool is only as good as three things that go stale: the sources it reads, the watch list of figures that changed, and the test set. This runbook says how to keep each one current, how to run the evaluation, and what to do when a wrong reply gets past the check.
+The sources change, and so do the figures on the watch list. The test set ages too, more slowly. This runbook says how to keep them current and how to run the evaluation. It also says what to do when a wrong reply gets past the check.
 
 No second person has followed these steps yet. The first one who does should fix whatever they trip over.
 
@@ -60,7 +60,7 @@ Push the change, or redeploy the latest commit from the Vercel dashboard.
 
 ### B. A rate, threshold or deadline changes
 
-This is the procedure that matters most. In 2026 the mileage rate, the dividend rates, the section 455 rate, the main pool writing down allowance, the EIS limits and the EMI limits all changed within a week of each other.
+If this procedure is skipped, an out-of-date figure gets through. In 2026 the mileage rate, the dividend rates, the section 455 rate, the main pool writing down allowance, the EIS limits and the EMI limits all changed within a week of each other.
 
 #### Step 1: Add the old figure to the watch list
 
@@ -87,7 +87,7 @@ Search data/cases.json and data/superseded.json for the old figure.
 For each other use, check the new entry's context and topic would not fire on it.
 ```
 
-**Expected result:** no reference reply raises a flag. The results page shows "Flags on replies that were right" unchanged.
+**Expected result:** no reference reply raises a flag. The results page shows "Flags on the reference replies" unchanged.
 **If it fails:** add a `topic`, or make the `context` phrase longer.
 
 #### Step 3: Add a planted error for it
@@ -210,6 +210,8 @@ The limit in `lib/ratelimit.ts` slows one visitor down. It is held in memory, so
 - [ ] /sources shows no source as "Not read".
 - [ ] /results shows no flags on reference replies that you cannot explain.
 - [ ] `npm test` passes.
+- [ ] `/api/scorecard` shows `falseAlarms` empty, or every entry in it is one you have read and can explain.
+- [ ] Compare `seeded.figure` in `/api/scorecard` with the last row of the History table. A fall you did not expect means a source changed under a reference reply.
 
 ## Troubleshooting
 
@@ -239,3 +241,5 @@ Every deployment is a commit. To undo a change, redeploy the previous deployment
 | Date | Run by | Notes |
 | --- | --- | --- |
 | 2 December 2026 | Edward Mason, with Claude | First build. Found GOV.UK's directors' loans guide showing 33.75% where CTM61505 shows 35.75% for loans from 6 April 2026. Added a caveat to the source and an entry to the watch list. |
+| 2 December 2026 | Edward Mason, with Claude | First build on real sources: 38 of 63 planted errors caught, 1 of 30 reference replies flagged. The flag was a fault in how tables were read. Fixed; see `docs/design.md`. |
+| 2 December 2026 | Edward Mason, with Claude | Third build: 37 of 63 caught, 0 of 30 reference replies flagged. Subject rule trialled and left off because it flagged one right reply. |

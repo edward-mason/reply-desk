@@ -30,7 +30,7 @@ export default function About() {
         </li>
         <li>
           <strong>Check the watch list.</strong> {superseded.length} figures that changed recently are kept on a list. If a reply uses the old one
-          where the change matters, the check says so and gives the current one. This runs first, because a client can bring a stale number with
+          where the change applies, the check says so and gives the current one. This runs first, because a client can bring a stale number with
           them.
         </li>
         <li>
@@ -47,8 +47,8 @@ export default function About() {
           names. A verdict whose quote cannot be found is shown as not relied on.
         </li>
         <li>
-          <strong>Report.</strong> The result is one of three things: every figure found, needs a look, or ask a colleague. It never says a reply
-          is approved.
+          <strong>Report.</strong> The result says that every figure was found, or that the reply needs a look. With the model on, it can also say: ask a
+          colleague. It never says a reply is approved.
         </li>
       </ol>
       <p>
@@ -59,7 +59,7 @@ export default function About() {
       <h2>What it will not do</h2>
       <ul>
         <li>
-          <strong>Write to a client.</strong> Stephen Wilks has written about a founder whose accountant answered him with a reply written entirely
+          <strong>Write to a client.</strong> As I read his posts, Stephen Wilks has written about a founder whose accountant answered him with a reply written entirely
           by AI, and has said that even when an AI answer is right you cannot see the steps behind it, so you cannot explain it to the client or to
           the tax office. So the accountant writes, and this shows the working.
         </li>
@@ -73,11 +73,15 @@ export default function About() {
         <li>
           <strong>Give tax advice.</strong> I am not a qualified accountant and neither is the tool.
         </li>
+        <li>
+          <strong>Read every number.</strong> Figures are picked out by pattern. A number written in a way the patterns do not cover, such as
+          &ldquo;a quarter&rdquo; or &ldquo;half&rdquo;, is not checked, and nothing on the page says it was missed.
+        </li>
       </ul>
 
       <h2>How it was made</h2>
       <p>
-        I built this with Claude, Anthropic&rsquo;s AI model (Claude Fable 5.2, Max), in one sitting on 2 December 2026. I gave it three
+        I built this with Claude, Anthropic&rsquo;s AI model (Claude Fable 5.2, Max), in one session on 2 and 3 December 2026. I gave it these
         instructions, in this order.
       </p>
       <ol className="steps">
@@ -92,7 +96,7 @@ export default function About() {
         </li>
       </ol>
       <p>
-        I made four decisions along the way: to host it on my own account, to hold back the model key until I understood what it would cost and
+        The decisions along the way were mine: to host it on my own account, to hold back the model key until I understood what it would cost and
         do, to say plainly how it was made, and to put my name on it.
       </p>
       <p>

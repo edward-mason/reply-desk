@@ -25,8 +25,8 @@ export default function Home() {
     <>
       <h1>Every figure in a client reply should point at a sentence in the manual.</h1>
       <p className="lede">
-        Show Your Working reads a reply an accountant has drafted for a client. It finds every amount, rate, deadline and head count, looks for each
-        one in HMRC&rsquo;s manuals and GOV.UK guidance, and shows the sentence it found. What it cannot find, it hands to a person.
+        Show Your Working reads a reply an accountant has drafted for a client and picks out the amounts, rates, deadlines and head counts in it. It
+        looks for each one in HMRC&rsquo;s manuals and GOV.UK guidance and shows the sentence it found. What it cannot find, it hands to a person.
       </p>
 
       {shown && (
@@ -52,7 +52,7 @@ export default function Home() {
 
       <h2>Three jobs and one rule</h2>
       <p>
-        Stephen Wilks has written that Novabook uses AI for three jobs, and that one rule sits above all three: no AI answer is relied on until it
+        As I read Stephen Wilks&rsquo;s posts on LinkedIn, Novabook uses AI for three jobs, with one rule over all of them: no AI answer is relied on until it
         has been checked against the HMRC manual or a colleague. I took that as the specification.
       </p>
       <div className="table-scroll">
@@ -86,7 +86,7 @@ export default function Home() {
             <tr>
               <th scope="row">The rule</th>
               <td>
-                A figure counts as checked only when the same figure sits in a source sentence about the same thing. A model verdict counts only when
+                A figure counts as checked only when the same figure is in a source sentence about the same thing. A model verdict counts only when
                 its quote is found, word for word, in the source it names.
               </td>
               <td>Everything else. Anything the tool cannot back is marked for a colleague.</td>

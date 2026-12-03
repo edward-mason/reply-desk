@@ -94,7 +94,7 @@ export default function Sources() {
 
       <h2>The watch list</h2>
       <p>
-        {superseded.length} figures that changed recently. When a reply uses the old one in the place where the change matters, the check says so
+        {superseded.length} figures that changed recently. When a reply uses the old one in the place where the change applies, the check says so
         and gives the new one. This list is kept by hand and is the part that needs an owner.
       </p>
       <div className="table-scroll">

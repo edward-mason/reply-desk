@@ -114,10 +114,14 @@ export interface FigureCheck {
 }
 
 /**
- * A reply is taken to be about the subjects of its three best-matching passages, plus
- * the subject of any paragraph it cites. A figure found only under some other subject
- * is not treated as traced: a late-filing penalty for a P11D is not a late-filing
- * penalty for accounts, even though both pages say "penalty", "late" and "month".
+ * The subject rule. A reply is taken to be about the subjects of its three best-matching
+ * passages, plus the subject of any paragraph it cites. A figure found only under some
+ * other subject is flagged: a late-filing penalty for a P11D is not a late-filing penalty
+ * for accounts, even though both pages say "penalty", "late" and "month".
+ *
+ * It is off. On the first trial it caught one more planted error and flagged one reply
+ * that was right, and the test for switching it on, set beforehand, was that it flag none.
+ * The results page reports what it would do on every build.
  */
 const SUBJECT_PASSAGES = 3;
 export const SUBJECT_RULE_DEFAULT = false;
